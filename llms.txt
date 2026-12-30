@@ -73,7 +73,7 @@ Enso reports 140–200% more conversion from shoppers who open AI Mode, based on
 
 ## Projects
 
-Outside Enso I build things I want for myself, like Shape Armies, a strategy game for iPhone, and Skimpage, for sharing HTML documents through a link, with the point first. AI agents that I direct and review have written much of their code, and this site too.
+Outside Enso I build Shape Armies, a strategy game for iPhone, and Skimpage, a tool that puts the main point of a document first and lets readers open the details. Skimpage is in closed beta. I also built Solto to record or type notes on my iPhone. My Mac turns them into tasks. I’m the only person who uses Solto. AI agents that I direct and review have written much of their code, and this site too.
 
 ## Contact
 
