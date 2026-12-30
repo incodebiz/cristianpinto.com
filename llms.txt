@@ -1,0 +1,88 @@
+# Cristian Pinto
+
+> I’m Cristian Pinto, CTO and co-founder of Enso, the AI Mode for online stores. I build technology by directing AI agents. They write the code and review each other. I decide what gets done and test the result. I was born in Cusco, Peru, grew up in Barcelona and live in Madrid.
+
+I speak Spanish, Catalan and English.
+
+## How I work
+
+- Several AI agents work at once, each in its own copy of the code.
+- A model from another company reviews each change, and it can only read. After three failed rounds, I decide.
+- Publishing or deleting data needs my fingerprint or password on the Mac. An agent cannot give either.
+- When I correct something, it is written down as a rule that the agents read in the next round. Example: I kept correcting texts that sounded like AI, and since 28 December 2026 a text goes through an automatic check before it reaches anyone.
+- Wherever I can, the AI writes a program once and that program runs from then on. The same input gets the same answer, with no model to pay for on each run. A model only keeps running where the job is to understand what someone writes in their own words.
+
+Each change to the code goes through the same steps. I ask for it and a coordinating agent splits it into jobs. One model writes the code, which has to pass the automatic tests. A model from another company reviews it, and I test the result. A real change, on 29 December 2026, in Shape Armies, my iPhone game: an agent running Claude Opus 5.6 (Anthropic) proposed the change at 10:43, and 157 automatic tests passed. The reviewing agent, running GPT-6.3 Astra (OpenAI), sent it back at 10:55 because the draft could replace content already published, and again at 11:17 because an old version of the app could lose what was published. It approved it at 11:19. The change took 36 minutes 52 seconds from proposal to merge, and added 427 lines across 11 files.
+
+Before deciding what to sell in Shape Armies, I simulated 2,000 matches for each kind of head start and gave it to one side only. The side that started one level ahead took 85 of every 100, and one extra soldier was enough for 54. I decided that nothing bought goes into a match, so purchases only change how things look.
+
+### How I think about a product
+
+What I look at before building anything.
+
+- The problem first. Before touching anything I ask what the problem is and what the company gains. And when I explain technology, I start with what changes for the business.
+- Each phase needs something different. I always try to know which phase the project is in. Often what’s needed isn’t what it looks like, and you learn that over the years.
+- Fast, with the risk in view. I like to move fast, very fast. Over the years I’ve learned to see the risks sooner, so I know when I can hit the accelerator.
+- Use what already exists. If something is already built, I use it, and I build only what’s missing.
+
+## Enso
+
+I’m CTO and co-founder of Enso, since 2023. I designed the technology and wrote the first version of the platform. Today I decide what gets built. We make the AI Mode for online stores.
+
+This is how tryenso.com describes it. Shoppers open AI Mode on top of the store, from shortcuts on the homepage, in search and on product pages. They say what they need in their own words. AI Mode then generates the whole page around it, from the layout and headlines to the categories and product pages, with their questions already answered. Everything comes from the store’s catalogue and it only shows what the store sells. It follows the brand’s design and tone of voice, and shoppers pay in the store’s own checkout. It’s a mode shoppers open and close, with no need to rebuild the site.
+
+Enso reports 140–200% more conversion from shoppers who open AI Mode, based on A/B testing with its customers (source: https://tryenso.com/llms.txt).
+
+## Career
+
+- CTO and co-founder at Enso, from 2023-11 to today.
+- Part-time CTO and technical advisor at Gopick, from 2022-03 to 2024-03.
+  - At Gopick, an app for ordering food and drinks from your phone at stadiums and festivals, I reorganised the product and tech team around the business goals. The platform’s cost per order fell sharply.
+  - At a stadium almost everyone orders at the same moment: half-time. I redesigned the back end so it scaled up for those peaks instead of keeping idle servers running, and outages and errors became far less frequent.
+- CTO at Clikalia, from 2021-06 to 2022-02.
+  - Clikalia buys homes from their owners and resells them. The challenge was to handle more and more homes without growing the team at the same pace, and technology was the way to do it. I spent a lot of time getting the tech team to work side by side with the business team.
+  - I led a team of more than 30 people across Spain and Mexico. Operations were growing very fast, so we tackled the most urgent things first and connected the buying and selling systems.
+- CTO at ThePowerMBA, from 2018-05 to 2021-05.
+  - ThePowerMBA is an online business school. It’s where I learned to choose what to build. We had a small tech team and used existing services instead of building everything ourselves, so we could focus on what helped the business. Tech cost per student fell dramatically.
+  - I took over the existing course platform and got it ready for the monthly peaks when new students joined. We also built a system for charging students around the world, in one go or in instalments.
+- Software engineer at Sage, from 2017-02 to 2018-05.
+  - Sage makes accounting software. I joined its R&D team just as chatbots were taking off. I worked on Pegg, a bot connected to its accounting products, and built lots of proofs of concept.
+- Mobile and back-end developer at Amicum Labs, Barcelogic, Mobisfera, from 2015-10 to 2017-10.
+  - At Mobisfera, an app development company, I built Android apps and worked directly with clients to understand what they needed.
+  - At Barcelogic I wrote algorithms for problems like scheduling a sports league, where there are so many possible combinations that trying each one would take years. At Amicum Labs I wrote software for the company’s own hardware.
+- Training and content at Barcelona Mobile Apps, 360apps.tv, Easy Way Formació, from 2014-09 to 2015-11.
+  - I organised paid coding courses that ran several times a year, and wrote articles for 360apps.tv.
+  - I taught 12- to 18-year-olds to code, starting with what an if statement or a loop is and working up to how the games and apps they use every day actually work.
+
+## Concrete things I’ve built
+
+- Birchbox, 2022: I connected the Shopify store with Ordergroove (subscriptions) and Braze (customer messaging) on the US, Spanish and UK sites.
+- An API that gives live ticket availability for Machu Picchu, using data from the official source.
+- ThePowerMBA, 2018 to 2021: we built a system to charge students around the world, in one payment or in instalments.
+- Gopick, 2022 to 2024: I redesigned the back end to scale up for half-time peaks at stadiums instead of keeping idle servers running.
+- Clikalia, 2021 to 2022: we connected the home-buying and home-selling systems.
+- Open source, 2017 to 2018: five of my changes were accepted into two public Microsoft Azure projects for measuring how bots are used (ibex-dashboard and botbuilder-instrumentation). One of them fixes a typo.
+- Hackathons: I took first prize at South Summit 2017 (Inditex challenge) and at Fitur 2018 (minube challenge).
+- Barcelogic, 2015 to 2017: I wrote algorithms for problems with too many combinations to try one by one, such as scheduling a sports league.
+- Jaguar Path Ventures, 2022, a venture builder in Madrid: I audited the software and the engineering team of each company in the group and set the technology roadmap around the business goals.
+
+## Education
+
+- Informatics Engineering (Barcelona School of Informatics, FIB), Universitat Politècnica de Catalunya, 2012 to 2016.
+- Business Administration, which I later continued at the Open University of Catalonia (UOC), Universitat de Barcelona, 2013 to 2015.
+
+## Projects
+
+Outside Enso I build things I want for myself, like Shape Armies, a strategy game for iPhone, and Skimpage, for sharing HTML documents through a link, with the point first. AI agents that I direct and review have written much of their code, and this site too.
+
+## Contact
+
+- Email hi@cristianpinto.com
+
+## Links
+
+- [LinkedIn](https://www.linkedin.com/in/cristianpinto/)
+- [GitHub](https://github.com/CristianPQ)
+- [Enso](https://tryenso.com)
+- [What I build and try out on my own, at incodebiz.com](https://incodebiz.com/)
+- [Español](https://cristianpinto.com/) / [English](https://cristianpinto.com/en.html)

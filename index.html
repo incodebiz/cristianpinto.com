@@ -1,0 +1,931 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; script-src 'sha256-B+yGAvHfE4uOXX+9SkewHgd3bS4G3VHj819XhV5CmqA='; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Cristian Pinto, CTO y cofundador de Enso</title>
+<meta name="description" content="Soy Cristian Pinto, CTO y cofundador de Enso, el AI Mode para tiendas online. Dirijo agentes de IA que construyen software, y aquí enseño cómo con un cambio real.">
+<link rel="canonical" href="https://cristianpinto.com/">
+<link rel="alternate" hreflang="es" href="https://cristianpinto.com/">
+<link rel="alternate" hreflang="en" href="https://cristianpinto.com/en.html">
+<link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Cristian Pinto", "url": "https://cristianpinto.com/", "email": "mailto:hi@cristianpinto.com", "jobTitle": "CTO & Co-founder", "description": "Dirijo un equipo un poco raro: agentes de IA que construyen software. Ellos escriben el código y se llevan la contraria.", "worksFor": {"@type": "Organization", "name": "Enso", "url": "https://tryenso.com"}, "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Universitat Politècnica de Catalunya"}, {"@type": "CollegeOrUniversity", "name": "Universitat de Barcelona"}], "knowsLanguage": ["es", "ca", "en"], "sameAs": ["https://www.linkedin.com/in/cristianpinto/", "https://github.com/CristianPQ"]}</script>
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility;scroll-padding-top:4rem}
+:root{--paper:#fcfcfb;--ink:#141414;--red:#d7261e;--grey:#6b6b68;--line:#e4e4df;--soft:#f3f3ef;
+--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Segoe UI",system-ui,sans-serif;
+--serif:ui-serif,"New York","Iowan Old Style",Charter,"Palatino Linotype",Georgia,serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.0625rem/1.55 var(--serif);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-color:#b9b9b4}
+a:hover{text-decoration-color:currentColor}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:2px}
+h1,h2,h3{text-wrap:balance;font-weight:400;margin:0}
+p{margin:0;text-wrap:pretty}
+ul,ol{list-style:none;margin:0;padding:0}
+.sans{font-family:var(--sans)}
+.num{font-variant-numeric:tabular-nums lining-nums}
+
+/* bar: the map, always in view */
+.bar{position:sticky;top:0;z-index:5;background:rgba(252,252,251,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:74rem;margin:0 auto;padding:0 1.35rem;display:flex;align-items:center;gap:.8rem;font:13px/1 var(--sans)}
+.bar nav{display:flex;gap:.72rem;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.bar nav::-webkit-scrollbar{display:none}
+.bar a{text-decoration:none;color:var(--grey);padding:.95rem 0;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px}
+.bar a:hover,.bar a.on{color:var(--ink)}
+.bar a.on{border-bottom-color:var(--red)}
+.bar .lang{color:var(--ink);text-decoration:underline;text-decoration-color:#b9b9b4;text-underline-offset:.25em;border:0}
+
+.page{max-width:74rem;margin:0 auto;padding:0 1.35rem 4rem}
+section{padding-top:2.9rem}
+h2{font:400 1.7rem/1.12 var(--serif);letter-spacing:-.012em;margin-bottom:.5rem}
+#metodo h2{margin-bottom:1.2rem}
+.h2s{font:15px/1.45 var(--sans);color:var(--grey);margin-bottom:1.5rem;max-width:36rem}
+
+/* hero */
+.hero{padding-top:1.7rem;display:grid;gap:1.35rem}
+.rule{width:2.25rem;height:2px;background:var(--red);margin-bottom:1.1rem}
+h1{font-size:clamp(2.1rem,7.4vw,3.1rem);line-height:1.04;letter-spacing:-.018em}
+.role{font:15px/1.4 var(--sans);color:var(--grey);margin:.4rem 0 .9rem}
+.lead{font-size:1.16rem;line-height:1.4;max-width:31rem}
+.mine{display:grid;gap:.55rem;font:14.5px/1.4 var(--sans);max-width:31rem}
+.mine li{display:grid;grid-template-columns:1.5rem 1fr;gap:.5rem;align-items:start}
+.mine svg{width:1.25rem;height:1.25rem;margin-top:.05rem}
+
+/* the sequence: one real change */
+.seq{margin:0;border:1px solid var(--ink);border-radius:6px;background:#fff;padding:1.05rem 1.05rem .95rem}
+.seq-h{font:600 15px/1.3 var(--sans)}
+.seq-s{font:13px/1.4 var(--sans);color:var(--grey);margin-top:.2rem}
+.lanes{display:grid;grid-template-columns:1fr 1fr;margin:1rem 0 0 3.1rem;font:600 12.5px/1.25 var(--sans)}
+.lanes span:last-child{text-align:right}
+.lanes small{display:block;font-weight:400;color:var(--grey)}
+.msgs{position:relative;margin-top:.5rem;padding:.35rem 0 .2rem}
+.msgs::before,.msgs::after{content:"";position:absolute;top:0;bottom:0;border-left:1px solid #c9c9c4}
+.msgs::before{left:3.1rem}.msgs::after{right:0}
+.msgs li{display:grid;grid-template-columns:3.1rem 1fr;align-items:end;padding:.42rem 0}
+.msgs time{font:12.5px/1 var(--sans);color:var(--grey);font-variant-numeric:tabular-nums;transform:translateY(.3rem)}
+.msgs .lb{display:block;padding:0 .75rem .28rem;font:13.5px/1.28 var(--sans);text-align:center}
+.msgs .ar{display:block;height:0;border-top:1.5px solid var(--ink);position:relative;transform-origin:left center}
+.msgs .ar::before{content:"";position:absolute;top:-4.5px;left:-4px;width:7px;height:7px;border-radius:50%;background:var(--ink)}
+.msgs .ar::after{content:"";position:absolute;top:-5.2px;right:0;border-left:8px solid var(--ink);border-top:4.5px solid transparent;border-bottom:4.5px solid transparent}
+.msgs .back .ar{border-top-style:dashed;transform-origin:right center}
+.msgs .back .ar::before{left:auto;right:-4px;background:#fff;border:1.5px solid var(--ink)}
+.msgs .back .ar::after{right:auto;left:0;border-left:0;border-right:8px solid var(--ink)}
+.msgs .back .lb b{font-weight:600}
+.msgs .ok .ar{border-top-style:solid;border-top-color:var(--ink)}
+.msgs .ok .lb b{font-weight:600}
+.tag{display:inline-block;font:600 11px/1 var(--sans);padding:.22rem .38rem;border-radius:3px;border:1px solid var(--ink);margin-right:.3rem;vertical-align:.08em}
+.tag.k{background:var(--ink);color:#fff}
+.tot{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:.9rem;padding-top:.8rem;border-top:1px solid var(--line)}
+.tot dt{font:400 1.45rem/1 var(--serif);font-variant-numeric:lining-nums;letter-spacing:-.01em}
+.tot dd{margin:.3rem 0 0;font:12px/1.3 var(--sans);color:var(--grey)}
+.seq-f{font:13px/1.45 var(--sans);color:var(--grey);margin-top:.8rem}
+@media (prefers-reduced-motion:no-preference){
+ .msgs li{animation:rowin .45s ease-out both;animation-delay:calc(var(--i)*.42s + .3s)}
+ .msgs .ar{animation:draw .45s ease-out both;animation-delay:calc(var(--i)*.42s + .3s)}
+ @keyframes rowin{from{opacity:0}to{opacity:1}}
+ @keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+
+/* method: three figures */
+.figs{display:grid;gap:1rem}
+.fig{margin:0;border:1px solid var(--line);border-radius:6px;background:#fff;padding:1.05rem;display:flex;flex-direction:column}
+.fig h3{font:600 15px/1.3 var(--sans);margin-bottom:.85rem}
+.fig p{font:14px/1.45 var(--sans);color:#3d3d3a;margin-top:.85rem}
+.fig p a{white-space:nowrap}
+.ring{display:block;width:100%;max-width:25rem;height:auto;margin:0 auto}
+.ring text{font:15px var(--sans);fill:var(--ink)}
+.ring .me{fill:var(--red);font-weight:600}
+.once{border:1.5px dashed #9a9a95;border-radius:5px;padding:.6rem .7rem;font:14px/1.35 var(--sans)}
+.each{border:1.5px solid var(--ink);border-radius:5px;padding:.6rem .7rem;font:14px/1.35 var(--sans)}
+.once b,.each b{display:block;font:600 11.5px/1 var(--sans);color:var(--red);margin-bottom:.3rem}
+.oe{display:grid;grid-template-columns:1fr auto 1fr;gap:.45rem;align-items:stretch}
+.dn{align-self:center;color:var(--grey);font:15px/1 var(--sans)}
+.same{margin-top:.7rem;display:grid;gap:.2rem;font:13.5px/1.35 var(--sans);color:#3d3d3a}
+.same li::before{content:"= ";color:var(--red);font-weight:600}
+.bars{display:grid;gap:.55rem;position:relative;font:13px/1.2 var(--sans)}
+.bars .r{display:grid;grid-template-columns:1fr;gap:.2rem}
+.bars .t{height:14px;background:var(--soft);position:relative;border-radius:2px}
+.bars .t i{position:absolute;inset:0 auto 0 0;width:calc(var(--v)*1%);background:var(--ink);border-radius:2px}
+.bars .t.m i{background:#8d8d88}
+.bars .t::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1.5px solid var(--red)}
+.bars .r span b{font-weight:600;font-variant-numeric:tabular-nums}
+.bars .fair{font-size:12px;color:var(--red);text-align:center;margin-top:-.2rem}
+.rules4{margin-top:1.4rem;border-top:1px solid var(--line);padding-top:1.1rem}
+.rules4 ul{display:grid;gap:.5rem 2rem;font:1.02rem/1.35 var(--serif)}
+.r4h{font:13px/1.3 var(--sans);color:var(--grey);margin-bottom:.6rem}
+
+/* enso */
+.enso-g{display:grid;gap:1.4rem}
+.shop{margin:0;display:grid;grid-template-columns:.8fr auto 1.2fr;gap:.6rem;align-items:center}
+.shop .lab{font:600 11.5px/1.2 var(--sans);margin-bottom:.35rem;color:var(--grey)}
+.shop .lab.r{color:var(--red)}
+.st{border:1px solid #c9c9c4;border-radius:5px;padding:.45rem;background:#fff}
+.st .nav{height:6px;background:var(--line);border-radius:3px;margin-bottom:.4rem}
+.st .g{display:grid;grid-template-columns:repeat(3,1fr);gap:.28rem}
+.st .g i{aspect-ratio:1;background:var(--soft);border-radius:2px}
+.am{border:1.5px solid var(--ink);border-radius:5px;padding:.5rem;background:#fff;font:11px/1.25 var(--sans);display:grid;gap:.32rem}
+.am q{quotes:none;font:italic 13px/1.3 var(--serif);border-left:2px solid var(--red);padding-left:.45rem}
+.am .b{background:var(--soft);border-radius:3px;padding:.3rem .4rem;color:#3d3d3a}
+.am .two{display:grid;grid-template-columns:1fr 1fr;gap:.32rem}
+.shop .to{font:16px/1 var(--sans);color:var(--red)}
+.shop figcaption{grid-column:1/-1;font:13px/1.4 var(--sans);color:var(--grey)}
+.big{border-left:3px solid var(--red);padding-left:.9rem}
+.big b{display:block;font:400 2.5rem/1 var(--serif);color:var(--red);letter-spacing:-.02em;font-variant-numeric:lining-nums}
+.big span{display:block;font:14px/1.45 var(--sans);margin-top:.4rem;color:#3d3d3a}
+.aw{margin-top:1rem;display:grid;gap:.55rem;font:14px/1.35 var(--sans)}
+.aw li{display:grid;grid-template-columns:2.9rem 1fr;gap:.4rem}
+.aw .y{color:var(--red);font-weight:600;font-variant-numeric:tabular-nums}
+.aw small{display:block;color:var(--grey);font-size:13px}
+.part h3{font:600 13px/1.2 var(--sans);color:var(--grey);margin-bottom:.55rem}
+.part li{padding:.5rem 0;border-top:1px solid var(--line);font-size:1.02rem;line-height:1.4}
+.part li:last-child{border-bottom:1px solid var(--line)}
+details.more{margin-top:.9rem;font:14.5px/1.5 var(--sans)}
+details.more summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-bottom:1px solid var(--line)}
+summary::-webkit-details-marker{display:none}
+details.more summary::after,.job summary .pl::after{content:"+";color:var(--red);font:400 1.2rem/1 var(--sans)}
+details[open].more summary::after,.job[open] summary .pl::after{content:"−"}
+details.more p{padding:.7rem 0 0;color:#3d3d3a}
+
+/* career */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-bottom:1.6rem}
+.nums b{display:block;font:400 2rem/1 var(--serif);letter-spacing:-.02em;font-variant-numeric:lining-nums}
+.nums li:first-child b{color:var(--red)}
+.nums span{display:block;font:12px/1.3 var(--sans);color:var(--grey);margin-top:.35rem}
+.axis{display:flex;justify-content:space-between;font:12px/1 var(--sans);color:var(--grey);padding-bottom:.4rem;border-bottom:1px solid var(--line)}
+.job{border-bottom:1px solid var(--line)}
+.job summary,.job.flat{list-style:none;padding:.7rem 0 .75rem;display:grid;grid-template-columns:1fr 1.1rem;gap:.2rem .6rem;align-items:center;cursor:pointer}
+.job .hd,.job .one{grid-column:1/-1}
+.job.flat{cursor:default}
+.job .hd{display:flex;justify-content:space-between;gap:.8rem;align-items:baseline;flex-wrap:wrap}
+.job .nm{font-size:1.1rem;line-height:1.2}
+.job .yr{font:13px/1 var(--sans);color:var(--grey);white-space:nowrap;font-variant-numeric:tabular-nums}
+.job .one{font:14.5px/1.4 var(--sans);margin-top:.15rem;max-width:34rem}
+.job .tk{height:7px;background:var(--soft);border-radius:4px;position:relative;margin-top:.3rem}
+.job .tk i{position:absolute;top:0;bottom:0;left:calc(var(--a)*1%);width:calc(var(--w)*1%);background:var(--ink);border-radius:4px}
+.job .tk.cto i{background:var(--red)}
+.job .tk.multi i.stu{background:transparent;border:1.5px solid var(--ink)}
+.job.grp .in{padding:0 0 .6rem .9rem;border-left:2px solid var(--line);margin-bottom:.8rem}
+.job.grp .in .job:last-child{border-bottom:0}
+.job .tk.stu i{background:transparent;border:1.5px solid var(--ink)}
+.job .pl{display:flex;justify-content:flex-end;margin-top:.3rem}
+.job .dt{padding:0 0 1rem;display:grid;gap:.6rem;font:14.5px/1.5 var(--sans);color:#3d3d3a;max-width:40rem}
+.job .dt b{color:var(--ink)}
+.key{display:flex;gap:1.1rem;flex-wrap:wrap;font:12px/1 var(--sans);color:var(--grey);margin-top:.8rem}
+.key i{display:inline-block;width:1.4rem;height:7px;border-radius:4px;background:var(--ink);margin-right:.35rem}
+.key .c i{background:var(--red)}.key .s i{background:transparent;border:1.5px solid var(--ink)}
+
+/* projects */
+.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+.shelf a{text-decoration:none;display:block}
+.shelf .im{display:block;aspect-ratio:4/5;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--soft)}
+.shelf img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.shelf .ic{display:grid;place-items:center;background:#1f7ae0}
+.shelf .ic img{width:46%;height:auto;border-radius:22%}
+.shelf b{display:block;font:400 1.05rem/1.2 var(--serif);margin-top:.5rem}
+.shelf span{display:block;font:12.5px/1.3 var(--sans);color:var(--grey);margin-top:.15rem}
+.out{display:inline-block;margin-top:1.2rem;font:15px/1 var(--sans)}
+
+/* contact */
+.mail{font-size:1.6rem;line-height:1.2;letter-spacing:-.01em}
+.say{font:15px/1.45 var(--sans);color:#3d3d3a;margin-top:.6rem;max-width:30rem}
+.links{display:flex;gap:1.2rem;margin-top:1rem;font-size:1.05rem}
+.route{display:flex;align-items:center;gap:.5rem;margin-top:1.6rem;font:13px/1 var(--sans);color:var(--grey);flex-wrap:wrap}
+.route i{flex:0 0 1.6rem;border-top:1px dashed #9a9a95}
+.route b{font-weight:400;color:var(--ink)}
+.route b::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ink);margin-right:.35rem;vertical-align:.05em}
+.route b:last-of-type::before{background:var(--red)}
+.paste{background:var(--soft);border-radius:5px;padding:.8rem;font:13.5px/1.5 var(--sans);margin-top:.7rem}
+button.cp{font:600 13px/1 var(--sans);border:1px solid var(--ink);background:#fff;border-radius:999px;padding:.5rem .9rem;margin-top:.7rem;cursor:pointer}
+footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--line);font:13px/1.5 var(--sans);color:var(--grey);display:grid;gap:.5rem;max-width:44rem}
+
+@media (min-width:700px){
+ .figs{grid-template-columns:repeat(3,1fr)}
+ .rules4 ul{grid-template-columns:1fr 1fr}
+ .shelf{max-width:38rem}
+}
+@media (min-width:1000px){
+ .bar-in,.page{padding-left:3rem;padding-right:3rem}
+ .bar nav{gap:1.8rem}
+ .bar a{font-size:14px}
+ section{padding-top:5rem}
+ h2{font-size:2.1rem}
+ .hero{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);grid-template-rows:auto 1fr;gap:2.2rem 4.5rem;align-items:start;padding-top:4.2rem}
+ .hero .seq{grid-column:2;grid-row:1/3}
+ .hero .mine{grid-column:1;grid-row:2}
+ .lead{font-size:1.4rem}
+ .mine{font-size:15px}
+ .seq{padding:1.5rem 1.6rem 1.3rem}
+ .seq-h{font-size:16px}
+ .msgs .lb{font-size:14.5px}.msgs li{padding:.55rem 0}
+ .tot dt{font-size:1.9rem}
+ .fig{padding:1.4rem}
+ .rules4 ul{grid-template-columns:repeat(4,1fr);font-size:1.08rem}
+ .enso-g{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:4.5rem;align-items:start}
+ .am{font-size:12.5px;padding:.8rem;gap:.45rem}.am q{font-size:15.5px}
+ .st{padding:.8rem}
+ .nums{max-width:46rem;gap:2rem}.nums b{font-size:2.8rem}.nums span{font-size:13px}
+ .job summary,.job.flat{grid-template-columns:17rem minmax(0,1fr) 15rem 1.2rem;gap:0 2rem;align-items:center}
+ .job .hd,.job .one{grid-column:auto}
+ .job .hd{display:block}.job .yr{display:block;margin-top:.3rem}
+ .job .one{margin:0}
+ .job .tk{margin:0}
+ .job .pl{margin:0}
+ .job .dt{padding-left:19rem}
+ .job.grp .in{padding-left:0;border-left:0}
+ .axis{margin-left:auto;width:16.2rem;padding-right:1.2rem;border:0}
+ .axis-w{border-bottom:1px solid var(--line)}
+ .ct{display:grid;grid-template-columns:1fr 1fr;gap:4.5rem}
+ .mail{font-size:2.1rem}
+}
+
+/* ---------- v5: pictures first, motion that explains ---------- */
+.rst,.rst *,.rst *::before,.rst *::after{animation:none!important}
+.bar{background:var(--paper);-webkit-backdrop-filter:none;backdrop-filter:none}
+.hero{gap:1.1rem}
+.big strong{font-weight:600;color:var(--ink);font-size:1.15em}
+.st .g i{background:linear-gradient(var(--soft) 62%,#fff 62%,#fff 74%,#d9d9d4 74%,#d9d9d4 86%,#fff 86%)}
+.bars .bh{font-size:12px;color:var(--grey)}
+.lead{font-size:1.32rem;line-height:1.22;letter-spacing:-.01em}
+.sub{font:15px/1.4 var(--sans);color:#3d3d3a;margin-top:.5rem;max-width:30rem}
+.sub b{color:var(--red);font-weight:600}
+.mine{grid-template-columns:repeat(3,1fr);gap:.6rem;font:12.5px/1.3 var(--sans);max-width:none}
+.mine li{display:block;border-top:1.5px solid var(--ink);padding-top:.5rem}
+.mine svg{display:block;width:1.5rem;height:1.5rem;margin:0 0 .35rem}
+.seq{padding:.9rem .9rem .85rem}
+.seq-top{display:flex;justify-content:space-between;gap:.8rem;align-items:baseline}
+.seq-h{font:600 14.5px/1.25 var(--sans)}
+.seq-s{font:12px/1.2 var(--sans);color:var(--grey);margin:0;white-space:nowrap}
+.stg{position:relative;height:262px;margin-top:.7rem}
+.stg svg{position:absolute;inset:0;width:100%;height:100%}
+.stg path{fill:none;stroke:#bdbdb8;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.stg .bk{stroke-dasharray:4 4;stroke:var(--red)}
+.nd{position:absolute;transform:translate(-50%,-50%);z-index:1;text-align:center;font:600 13.5px/1.15 var(--sans);background:#fff;border:1.5px solid var(--ink);border-radius:8px;padding:.5rem .5rem;min-width:5.3rem}
+.nd small{display:block;font-weight:400;color:var(--grey);font-size:12px;margin-top:.15rem}
+.nd.me{background:var(--red);border-color:var(--red);color:#fff;border-radius:999px;min-width:6.2rem}
+.nd.me small{color:#fff}
+.nd.gm{display:flex;align-items:center;gap:.45rem;text-align:left;padding:.4rem .6rem .4rem .4rem}
+.nd.gm img{width:32px;height:32px;border-radius:8px;display:block}
+.ln{position:absolute;left:50%;transform:translate(-50%,-50%);font:11.5px/1 var(--sans);color:var(--grey);background:#fff;padding:0 .3rem;white-space:nowrap}
+.ln.r{color:var(--red)}
+.bd{position:absolute;left:83%;top:calc(52% + 31px);transform:translateX(-50%);display:flex;gap:4px;z-index:2}
+.bd i,.gok{font:700 11px/17px var(--sans);font-style:normal;width:19px;height:19px;border-radius:50%;text-align:center;border:1.5px solid var(--red);color:var(--red);background:#fff}
+.bd i.k,.gok{background:var(--ink);border-color:var(--ink);color:#fff}
+.gok{position:absolute;left:calc(50% + 4.6rem);top:89%;margin-top:-9px;z-index:2}
+.pk{display:none;position:absolute;z-index:3;width:17px;height:21px;margin:-10px 0 0 -8px;border:1.5px solid var(--ink);border-radius:3px;background:#fff;background-image:linear-gradient(#141414,#141414),linear-gradient(#141414,#141414),linear-gradient(#141414,#141414);background-size:9px 1.5px,9px 1.5px,6px 1.5px;background-position:3px 4px,3px 8px,3px 12px;background-repeat:no-repeat}
+.caps{margin-top:.5rem;display:grid;gap:.3rem;font:14px/1.3 var(--sans)}
+.caps li{display:grid;grid-template-columns:2.7rem 1fr;gap:.3rem}
+.caps time{color:var(--grey);font-variant-numeric:tabular-nums}
+.caps .x b{color:var(--red)}
+.prog{display:none;height:2px;background:var(--line);margin-top:.55rem;border-radius:2px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--red);transform-origin:left}
+.tot{margin-top:.7rem;padding-top:.7rem}
+
+/* method */
+.fig h3{font:400 1.22rem/1.15 var(--serif);letter-spacing:-.01em;margin:.9rem 0 0;order:2}
+.fig p{order:3;margin-top:.4rem}
+.fig .pic{order:1;min-height:11.5rem;display:grid;align-content:center;gap:.7rem}
+.ring text{font-size:18px}
+.ring .orb{transform-box:view-box;transform-origin:150px 86px}
+.vs{display:grid;gap:.6rem;font:13px/1.2 var(--sans)}
+.vs .rw{display:grid;grid-template-columns:6.6rem auto 1fr;gap:.5rem;align-items:center}
+.vs .src{border:1.5px dashed #9a9a95;border-radius:6px;padding:.45rem .5rem;font-weight:600}
+.vs .src small{display:block;font-weight:400;color:var(--grey);margin-top:.15rem}
+.vs .rw.p .src{border:1.5px solid var(--ink)}
+.vs .ar{color:var(--grey)}
+.vs .ans{display:flex;gap:.3rem;flex-wrap:wrap}
+.vs .ans i{font:600 13px/1 var(--sans);font-style:normal;padding:.42rem .5rem;border-radius:4px;background:var(--soft);color:var(--grey)}
+.vs .rw.p .ans i{background:var(--ink);color:#fff}
+.vs .q{font:12.5px/1 var(--sans);color:var(--grey)}
+.vs .q b{color:var(--ink)}
+.mt{display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap}
+.mt b{font:400 2.3rem/1 var(--serif);letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums}
+.mt span{font:13px/1.2 var(--sans);color:var(--grey)}
+.cells{height:26px;position:relative;background-image:radial-gradient(circle at 3px 3px,#141414 2.4px,transparent 2.8px);background-size:9px 9px;overflow:hidden}
+.cells i{position:absolute;inset:0 0 0 auto;width:0;background:#fff}
+details.more.biz{margin-top:1.2rem}
+details.more.biz ul{padding:.7rem 0 0;display:grid;gap:.35rem;color:#3d3d3a}
+
+/* enso */
+.am2{display:grid}
+.am2>.am{grid-area:1/1;align-content:start}
+.am2>.am.b2{display:none}
+.shop .who{font:600 11px/1 var(--sans);color:var(--red)}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem;font:13px/1.25 var(--sans)}
+.chips li{border:1px solid var(--line);border-radius:6px;padding:.5rem .6rem;background:#fff;max-width:17rem}
+.chips .y{color:var(--red);font-weight:600;margin-right:.3rem}
+.chips small{display:block;color:var(--grey);font-size:12px;margin-top:.15rem}
+details.more ul.pl{padding:.7rem 0 0;display:grid;gap:.4rem;color:#3d3d3a}
+
+/* career as a chart */
+.axis{position:relative;height:1.3rem;display:block}
+.axis span{position:absolute;left:calc(var(--p)*1%);transform:translateX(-50%)}
+.axis span:first-child{transform:none}.axis span:last-child{transform:translateX(-100%)}
+.job summary,.job.flat{grid-template-columns:1fr 1.1rem;padding:.6rem 0 .65rem}
+.job .tk{height:11px;border-radius:6px;grid-column:1}
+.job .tk i{border-radius:6px;transform-origin:left}
+.job .pl{margin:0}
+.job .dt .hk{font:1.05rem/1.35 var(--serif);color:var(--ink)}
+
+/* contact */
+.rt{margin-top:1.6rem;max-width:24rem;font:13px/1.2 var(--sans)}
+.rt .l{position:relative;height:2px;background:#c9c9c4;margin:0 .4rem .5rem}
+.rt .l::before,.rt .l::after,.rt .l b{content:"";position:absolute;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--ink);margin-left:-4px}
+.rt .l::before{left:0}.rt .l b{left:50%}.rt .l::after{left:100%}
+.rt .l i{position:absolute;top:-6px;left:100%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--red);z-index:1}
+.rt ol{display:grid;grid-template-columns:1fr 1fr 1fr}
+.rt li:nth-child(2){text-align:center}.rt li:nth-child(3){text-align:right}
+.rt small{display:block;color:var(--grey);font-size:12px;margin-top:.15rem}
+
+@media (min-width:700px){
+ .fig .pic{min-height:13rem}
+}
+@media (min-width:1000px){
+ .hero{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:2.2rem 4.5rem}
+ .lead{font-size:2.05rem;line-height:1.12}
+ .sub{font-size:17px}
+ .mine{font-size:13.5px;gap:1.2rem;align-self:end}
+ .seq{padding:1.4rem 1.6rem 1.3rem}
+ .seq-h{font-size:16px}.seq-s{font-size:13px}
+ .stg{height:340px}
+ .nd{font-size:15px;padding:.65rem .8rem;min-width:7rem}.nd small{font-size:13px}
+ .nd.gm img{width:38px;height:38px}
+ .bd{top:calc(52% + 38px)}
+ .gok{left:calc(50% + 5.6rem)}
+ .caps{font-size:16px}.caps li{grid-template-columns:3.2rem 1fr}
+ .fig h3{font-size:1.4rem}
+ .job summary,.job.flat{grid-template-columns:19rem minmax(0,1fr) 1.2rem;gap:0 2rem;padding:.75rem 0}
+ .job .tk{grid-column:auto;height:13px}
+ .job .dt{padding-left:21rem}
+ .axis{margin:0 3.2rem 0 21rem;width:auto;padding:0}
+}
+
+@media (prefers-reduced-motion:no-preference){
+ .pk{display:block;animation:pk 14s linear infinite,pkv 14s linear infinite,pkr 14s linear infinite}
+ .caps{display:grid;min-height:2.6em}
+ .caps li{grid-area:1/1;opacity:0;animation:14s linear infinite}
+ .caps li:nth-child(1){animation-name:cap0}
+ .caps li:nth-child(2){animation-name:cap1}
+ .caps li:nth-child(3){animation-name:cap2}
+ .caps li:nth-child(4){animation-name:cap3}
+ .caps li:nth-child(5){animation-name:cap4}
+ .caps li:nth-child(6){animation-name:cap5}
+ .caps li:nth-child(7){animation-name:cap6}
+ .caps li:nth-child(8){animation-name:cap7}
+ .prog{display:block}.prog i{animation:prog 14s linear infinite}
+ .nd.me{animation:hme 14s linear infinite}.nd.cl{animation:hcl 14s linear infinite}
+ .nd.cx{animation:hcx 14s linear infinite}.nd.gm{animation:hgm 14s linear infinite}
+ .bd i:nth-child(1){animation:b1 14s linear infinite}.bd i:nth-child(2){animation:b2 14s linear infinite}
+ .bd i:nth-child(3){animation:b3 14s linear infinite}.gok{animation:b4 14s linear infinite}
+ @keyframes prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes cap0{0%{opacity:1}9.6%{opacity:1}10.8%{opacity:0}100%{opacity:0}}
+@keyframes cap1{0%{opacity:0}11.2%{opacity:0}12.4%{opacity:1}21.6%{opacity:1}22.8%{opacity:0}100%{opacity:0}}
+@keyframes cap2{0%{opacity:0}23.2%{opacity:0}24.4%{opacity:1}34.6%{opacity:1}35.8%{opacity:0}100%{opacity:0}}
+@keyframes cap3{0%{opacity:0}36.2%{opacity:0}37.4%{opacity:1}46.6%{opacity:1}47.8%{opacity:0}100%{opacity:0}}
+@keyframes cap4{0%{opacity:0}48.2%{opacity:0}49.4%{opacity:1}59.6%{opacity:1}60.8%{opacity:0}100%{opacity:0}}
+@keyframes cap5{0%{opacity:0}61.2%{opacity:0}62.4%{opacity:1}70.6%{opacity:1}71.8%{opacity:0}100%{opacity:0}}
+@keyframes cap6{0%{opacity:0}72.2%{opacity:0}73.4%{opacity:1}84.6%{opacity:1}85.8%{opacity:0}100%{opacity:0}}
+@keyframes cap7{0%{opacity:0}86.2%{opacity:0}87.4%{opacity:1}100%{opacity:1}}
+@keyframes pk{0%{left:45%;top:21%}5%{left:45%;top:21%}11%{left:24%;top:42%}17%{left:30%;top:46%}23%{left:70%;top:46%}30%{left:70%;top:58%}36%{left:30%;top:58%}42%{left:30%;top:46%}48%{left:70%;top:46%}55%{left:70%;top:58%}61%{left:30%;top:58%}66%{left:30%;top:46%}72%{left:70%;top:46%}79%{left:77%;top:60%}86%{left:60%;top:79%}100%{left:60%;top:79%}}
+@keyframes pkv{0%{opacity:0}4.2%{opacity:0}5%{opacity:1}11%{opacity:1}11.8%{opacity:0}16.2%{opacity:0}17%{opacity:1}23%{opacity:1}23.8%{opacity:0}29.2%{opacity:0}30%{opacity:1}36%{opacity:1}36.8%{opacity:0}41.2%{opacity:0}42%{opacity:1}48%{opacity:1}48.8%{opacity:0}54.2%{opacity:0}55%{opacity:1}61%{opacity:1}61.8%{opacity:0}65.2%{opacity:0}66%{opacity:1}72%{opacity:1}72.8%{opacity:0}78.2%{opacity:0}79%{opacity:1}86%{opacity:1}86.8%{opacity:0}100%{opacity:0}}
+@keyframes pkr{0%{border-color:#141414;background-color:#fff}27.5%{border-color:#141414;background-color:#fff}28%{border-color:#d7261e;background-color:#fbe4e2}37%{border-color:#d7261e;background-color:#fbe4e2}37.5%{border-color:#141414;background-color:#fff}52.5%{border-color:#141414;background-color:#fff}53%{border-color:#d7261e;background-color:#fbe4e2}62%{border-color:#d7261e;background-color:#fbe4e2}62.5%{border-color:#141414;background-color:#fff}100%{border-color:#141414;background-color:#fff}}
+@keyframes hme{0%{box-shadow:0 0 0 5px rgba(215,38,30,.22)}6%{box-shadow:0 0 0 5px rgba(215,38,30,.22)}7.2%{box-shadow:0 0 0 0 rgba(215,38,30,0)}88.8%{box-shadow:0 0 0 0 rgba(215,38,30,0)}90%{box-shadow:0 0 0 5px rgba(215,38,30,.22)}100%{box-shadow:0 0 0 5px rgba(215,38,30,.22)}}
+@keyframes hcl{0%{box-shadow:0 0 0 0 rgba(215,38,30,0)}9.8%{box-shadow:0 0 0 0 rgba(215,38,30,0)}11%{box-shadow:0 0 0 5px rgba(215,38,30,.22)}17%{box-shadow:0 0 0 5px rgba(215,38,30,.22)}18.2%{box-shadow:0 0 0 0 rgba(215,38,30,0)}34.8%{box-shadow:0 0 0 0 rgba(215,38,30,0)}36%{box-shadow:0 0 0 5px rgba(215,38,30,.22)}42%{box-shadow:0 0 0 5px rgba(215,38,30,.22)}43.2%{box-shadow:0 0 0 0 rgba(215,38,30,0)}59.8%{box-shadow:0 0 0 0 rgba(215,38,30,0)}61%{box-shadow:0 0 0 5px rgba(215,38,30,.22)}66%{box-shadow:0 0 0 5px rgba(215,38,30,.22)}67.2%{box-shadow:0 0 0 0 rgba(215,38,30,0)}100%{box-shadow:0 0 0 0 rgba(215,38,30,0)}}
+@keyframes hcx{0%{box-shadow:0 0 0 0 rgba(215,38,30,0)}21.8%{box-shadow:0 0 0 0 rgba(215,38,30,0)}23%{box-shadow:0 0 0 5px rgba(215,38,30,.22)}30%{box-shadow:0 0 0 5px rgba(215,38,30,.22)}31.2%{box-shadow:0 0 0 0 rgba(215,38,30,0)}46.8%{box-shadow:0 0 0 0 rgba(215,38,30,0)}48%{box-shadow:0 0 0 5px rgba(215,38,30,.22)}55%{box-shadow:0 0 0 5px rgba(215,38,30,.22)}56.2%{box-shadow:0 0 0 0 rgba(215,38,30,0)}70.8%{box-shadow:0 0 0 0 rgba(215,38,30,0)}72%{box-shadow:0 0 0 5px rgba(215,38,30,.22)}79%{box-shadow:0 0 0 5px rgba(215,38,30,.22)}80.2%{box-shadow:0 0 0 0 rgba(215,38,30,0)}100%{box-shadow:0 0 0 0 rgba(215,38,30,0)}}
+@keyframes hgm{0%{box-shadow:0 0 0 0 rgba(215,38,30,0)}84.8%{box-shadow:0 0 0 0 rgba(215,38,30,0)}86%{box-shadow:0 0 0 5px rgba(215,38,30,.22)}100%{box-shadow:0 0 0 5px rgba(215,38,30,.22)}}
+@keyframes b1{0%,27%{opacity:0;transform:scale(.3)}29%,100%{opacity:1;transform:none}}
+@keyframes b2{0%,52%{opacity:0;transform:scale(.3)}54%,100%{opacity:1;transform:none}}
+@keyframes b3{0%,76%{opacity:0;transform:scale(.3)}78%,100%{opacity:1;transform:none}}
+@keyframes b4{0%,86%{opacity:0;transform:scale(.3)}88%,100%{opacity:1;transform:none}}
+ /* method */
+ .ring .orb{animation:spin 7s linear infinite}
+ @keyframes spin{to{transform:rotate(360deg)}}
+ .ring .s1{animation:st 7s linear infinite}.ring .s2{animation:st 7s linear -5.25s infinite}
+ .ring .s3{animation:st 7s linear -3.5s infinite}.ring .s4{animation:st 7s linear -1.75s infinite}
+ @keyframes st{0%,3%{opacity:1}14%,90%{opacity:.6}100%{opacity:1}}
+ .vs .ans i{animation:chip 7s linear infinite both;animation-delay:calc(var(--i)*.55s)}
+ @keyframes chip{0%{opacity:0;transform:translateY(5px)}4%,82%{opacity:1;transform:none}88%,100%{opacity:0}}
+ .cells i{animation:fill 8s steps(34,end) infinite}
+ @keyframes fill{0%{width:100%}45%,100%{width:0}}
+ .bars .t i{transform-origin:left;animation:grow 8s ease-out infinite;animation-delay:calc(var(--i)*.35s)}
+ @keyframes grow{0%,30%{transform:scaleX(0)}48%,100%{transform:scaleX(1)}}
+ /* enso: two shoppers, two different pages */
+ .am2>.am.b2{display:grid}
+ .am2 .am>*{animation:half 14s linear infinite both;animation-delay:calc(var(--i)*.4s)}
+ .am2 .am.b2>*{animation-delay:calc(7s + var(--i)*.4s)}
+ @keyframes half{0%{opacity:0;transform:translateY(6px)}3%,40%{opacity:1;transform:none}44%,100%{opacity:0}}
+ /* career */
+ .job .tk i{animation:bar 1s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*.13s + .2s)}
+ @keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+ /* contact */
+ .rt .l i{animation:trip 7s ease-in-out infinite}
+ @keyframes trip{0%,12%{left:0}35%,52%{left:50%}75%,100%{left:100%}}
+}
+
+/* ---------- v6: the real system, in stages ---------- */
+.sub{margin-top:.45rem}
+.st6{position:relative;margin-top:.75rem;display:grid;gap:.4rem}
+.st6::before{content:"";position:absolute;left:10px;top:12px;bottom:12px;border-left:1.5px solid #c9c9c4}
+.st6>li{position:relative;display:grid;grid-template-columns:22px minmax(0,1fr);gap:.55rem;align-items:start}
+.st6 .n{position:relative;z-index:1;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font:600 12px/22px var(--sans);text-align:center;margin-top:.45rem}
+.st6 .bx{border:1.5px solid var(--line);border-radius:8px;background:#fff;padding:.45rem .6rem .5rem;display:grid;gap:.4rem}
+.st6 .tx{display:flex;justify-content:space-between;gap:.6rem;align-items:baseline;flex-wrap:wrap}
+.st6 strong{font:600 14px/1.2 var(--sans)}
+.st6 .tx span{font:12.5px/1.2 var(--sans);color:var(--grey)}
+.st6 .pc{display:flex;align-items:center;gap:.45rem;min-height:30px;font:600 12.5px/1.15 var(--sans);flex-wrap:wrap}
+.st6 .ch{border:1.5px solid var(--ink);border-radius:6px;padding:.3rem .45rem;background:#fff;white-space:nowrap}
+.st6 .ch small{font-weight:400;color:var(--grey);margin-left:.25rem}
+.st6 .ch.me{background:var(--red);border-color:var(--red);color:#fff;border-radius:999px;padding:.3rem .7rem}
+.st6 .ch.d{border-style:dashed;font-weight:400}
+.st6 .ar{color:var(--grey);font-weight:400}
+.st6 .wave{display:flex;gap:2.5px;align-items:center;height:20px}
+.st6 .wave i{width:2.5px;height:100%;border-radius:2px;background:var(--red);transform:scaleY(calc(.25 + var(--h)*.75))}
+.st6 .kb{border:1.5px solid var(--ink);border-radius:4px;font:600 11px/1 var(--sans);padding:.3rem .35rem}
+.st6 .or{font-weight:400;color:var(--grey)}
+.pcs{display:grid;grid-template-columns:1fr auto;gap:.5rem;width:100%}
+.pcs .m{border:1.5px solid var(--ink);border-radius:6px 6px 2px 2px;padding:.3rem .4rem .35rem;position:relative}
+.pcs .m::after{content:"";position:absolute;left:30%;right:30%;bottom:-5px;height:3px;background:var(--ink);border-radius:0 0 3px 3px}
+.pcs .m b{display:block;font:600 11.5px/1 var(--sans);margin-bottom:.3rem}
+.pcs .m b small{font-weight:400;color:var(--grey)}
+.pcs .ds{display:flex;gap:3px;flex-wrap:wrap}
+.pcs .ds i{width:9px;height:9px;border-radius:50%;background:var(--ink)}
+.pcs .ds i.t{background:var(--red)}
+.ok4,.ok6{font:600 12px/1 var(--sans);color:#fff;background:var(--ink);border-radius:999px;padding:.35rem .55rem;white-space:nowrap}
+.ln6{position:relative;flex:1;min-width:2.5rem;height:2px;background:#c9c9c4;margin:0 9px}
+.ln6 i{position:absolute;left:100%;top:-7px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--ink);border:2px solid var(--ink)}
+.rds{display:flex;flex-wrap:wrap;gap:.35rem .7rem;width:100%;font:400 11.5px/1 var(--sans);color:var(--grey);font-variant-numeric:tabular-nums}
+.rds span{display:flex;align-items:center;gap:.25rem}
+.rds i{font:700 10.5px/15px var(--sans);font-style:normal;width:17px;height:17px;border-radius:50%;text-align:center;border:1.5px solid var(--red);color:var(--red);background:#fff}
+.rds i.k{background:var(--ink);border-color:var(--ink);color:#fff}
+.st6 svg.fp{width:26px;height:26px;flex:none}
+.tot.t4{grid-template-columns:repeat(4,1fr);gap:.45rem}
+.tot.t4 dt{font-size:1.3rem}
+/* method: six small figures */
+.figs.f6 .fig .pic{min-height:9.5rem}
+.two{display:grid;gap:.55rem;font:13px/1.2 var(--sans)}
+.two .t{height:16px;background:var(--soft);border-radius:3px;position:relative;margin-top:.25rem}
+.two .t i{position:absolute;inset:0 auto 0 0;width:calc(var(--v)*1%);background:var(--ink);border-radius:3px}
+.two .t.r i{background:var(--red)}
+.two b{font-weight:600;font-variant-numeric:tabular-nums}
+.two .cap{font-size:12px;color:var(--grey)}
+.mx{display:grid;gap:.4rem;font:13px/1.2 var(--sans)}
+.mx li{display:grid;grid-template-columns:1fr auto auto;gap:.45rem;align-items:center;border:1.5px solid var(--line);border-radius:6px;padding:.4rem .5rem;background:#fff}
+.mx b{font-weight:600;border:1.5px solid var(--ink);border-radius:5px;padding:.25rem .4rem;white-space:nowrap}
+.mx b small{font-weight:400;color:var(--grey);margin-left:.25rem}
+.mx .ar{color:var(--grey)}
+.lk{display:grid;gap:.4rem;grid-template-columns:auto 1fr;align-items:center}
+.lk svg{width:3.6rem;height:3.6rem}
+.lk ul{display:grid;gap:.3rem;font:600 13px/1.2 var(--sans)}
+.lk li{border:1.5px solid var(--ink);border-radius:6px;padding:.35rem .5rem;display:flex;justify-content:space-between;gap:.5rem}
+.lk li::after{content:"✓";color:var(--red)}
+@media (min-width:700px){.figs.f6{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1000px){
+ .figs.f6{grid-template-columns:repeat(3,1fr)}
+ .st6{gap:.5rem}
+ .st6 strong{font-size:15.5px}.st6 .tx span{font-size:13.5px}
+ .st6 .pc{font-size:13.5px}
+ .st6 .bx{padding:.55rem .8rem .6rem}
+ .tot.t4 dt{font-size:1.7rem}
+ .pcs .ds i{width:11px;height:11px}
+}
+@media (prefers-reduced-motion:no-preference){
+ .st6>li:nth-child(1){animation:r0 20s linear infinite} .st6>li:nth-child(1) .bx{animation:a0 20s linear infinite} .st6>li:nth-child(1) .n{animation:n0 20s linear infinite}
+ .st6>li:nth-child(2){animation:r1 20s linear infinite} .st6>li:nth-child(2) .bx{animation:a1 20s linear infinite} .st6>li:nth-child(2) .n{animation:n1 20s linear infinite}
+ .st6>li:nth-child(3){animation:r2 20s linear infinite} .st6>li:nth-child(3) .bx{animation:a2 20s linear infinite} .st6>li:nth-child(3) .n{animation:n2 20s linear infinite}
+ .st6>li:nth-child(4){animation:r3 20s linear infinite} .st6>li:nth-child(4) .bx{animation:a3 20s linear infinite} .st6>li:nth-child(4) .n{animation:n3 20s linear infinite}
+ .st6>li:nth-child(5){animation:r4 20s linear infinite} .st6>li:nth-child(5) .bx{animation:a4 20s linear infinite} .st6>li:nth-child(5) .n{animation:n4 20s linear infinite}
+ .st6>li:nth-child(6){animation:r5 20s linear infinite} .st6>li:nth-child(6) .bx{animation:a5 20s linear infinite} .st6>li:nth-child(6) .n{animation:n5 20s linear infinite}
+ .st6 .wave i{animation:wv6 .9s ease-in-out infinite alternate;animation-delay:calc(var(--h)*-1.7s)}
+ @keyframes wv6{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+ .s2 .ch.d:nth-of-type(1){animation:t1 20s linear infinite}.s2 .ch.d:nth-of-type(2){animation:t2 20s linear infinite}.s2 .ch.d:nth-of-type(3){animation:t3 20s linear infinite}
+ .pcs .ds i{animation:blk 1.6s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.37s)}
+ @keyframes blk{from{opacity:.25}to{opacity:1}}
+ .ok4{animation:ok4 20s linear infinite}.ok6{animation:ok6 20s linear infinite}
+ .ln6 i{animation:pp6 20s linear infinite,pp6r 20s linear infinite}
+ .rds span:nth-child(1){animation:x1 20s linear infinite}.rds span:nth-child(2){animation:x2 20s linear infinite}.rds span:nth-child(3){animation:x3 20s linear infinite}
+ .prog i{animation-duration:20s}
+@keyframes r0{0%,98%{opacity:1}100%{opacity:.3}}
+@keyframes r1{0%,10%{opacity:.3}11.5%,98%{opacity:1}100%{opacity:.3}}
+@keyframes r2{0%,22%{opacity:.3}23.5%,98%{opacity:1}100%{opacity:.3}}
+@keyframes r3{0%,36%{opacity:.3}37.5%,98%{opacity:1}100%{opacity:.3}}
+@keyframes r4{0%,52%{opacity:.3}53.5%,98%{opacity:1}100%{opacity:.3}}
+@keyframes r5{0%,84%{opacity:.3}85.5%,98%{opacity:1}100%{opacity:.3}}
+@keyframes a0{0%{background-color:#fbe9e7;border-color:#d7261e}8.8%{background-color:#fbe9e7;border-color:#d7261e}9.8%{background-color:#fff;border-color:#e4e4df}100%{background-color:#fff;border-color:#e4e4df}}
+@keyframes a1{0%{background-color:#fff;border-color:#e4e4df}9%{background-color:#fff;border-color:#e4e4df}10%{background-color:#fbe9e7;border-color:#d7261e}20.8%{background-color:#fbe9e7;border-color:#d7261e}21.8%{background-color:#fff;border-color:#e4e4df}100%{background-color:#fff;border-color:#e4e4df}}
+@keyframes a2{0%{background-color:#fff;border-color:#e4e4df}21%{background-color:#fff;border-color:#e4e4df}22%{background-color:#fbe9e7;border-color:#d7261e}34.8%{background-color:#fbe9e7;border-color:#d7261e}35.8%{background-color:#fff;border-color:#e4e4df}100%{background-color:#fff;border-color:#e4e4df}}
+@keyframes a3{0%{background-color:#fff;border-color:#e4e4df}35%{background-color:#fff;border-color:#e4e4df}36%{background-color:#fbe9e7;border-color:#d7261e}50.8%{background-color:#fbe9e7;border-color:#d7261e}51.8%{background-color:#fff;border-color:#e4e4df}100%{background-color:#fff;border-color:#e4e4df}}
+@keyframes a4{0%{background-color:#fff;border-color:#e4e4df}51%{background-color:#fff;border-color:#e4e4df}52%{background-color:#fbe9e7;border-color:#d7261e}82.8%{background-color:#fbe9e7;border-color:#d7261e}83.8%{background-color:#fff;border-color:#e4e4df}100%{background-color:#fff;border-color:#e4e4df}}
+@keyframes a5{0%{background-color:#fff;border-color:#e4e4df}83%{background-color:#fff;border-color:#e4e4df}84%{background-color:#fbe9e7;border-color:#d7261e}98%{background-color:#fbe9e7;border-color:#d7261e}99%{background-color:#fff;border-color:#e4e4df}100%{background-color:#fff;border-color:#e4e4df}}
+@keyframes n0{0%{background-color:#d7261e}8.8%{background-color:#d7261e}9.8%{background-color:#141414}100%{background-color:#141414}}
+@keyframes n1{0%{background-color:#141414}9%{background-color:#141414}10%{background-color:#d7261e}20.8%{background-color:#d7261e}21.8%{background-color:#141414}100%{background-color:#141414}}
+@keyframes n2{0%{background-color:#141414}21%{background-color:#141414}22%{background-color:#d7261e}34.8%{background-color:#d7261e}35.8%{background-color:#141414}100%{background-color:#141414}}
+@keyframes n3{0%{background-color:#141414}35%{background-color:#141414}36%{background-color:#d7261e}50.8%{background-color:#d7261e}51.8%{background-color:#141414}100%{background-color:#141414}}
+@keyframes n4{0%{background-color:#141414}51%{background-color:#141414}52%{background-color:#d7261e}82.8%{background-color:#d7261e}83.8%{background-color:#141414}100%{background-color:#141414}}
+@keyframes n5{0%{background-color:#141414}83%{background-color:#141414}84%{background-color:#d7261e}98%{background-color:#d7261e}99%{background-color:#141414}100%{background-color:#141414}}
+@keyframes t1{0%,12%{opacity:0;transform:scale(.4)}13.5%,98%{opacity:1;transform:none}100%{opacity:0;transform:scale(.4)}}
+@keyframes t2{0%,14.5%{opacity:0;transform:scale(.4)}16%,98%{opacity:1;transform:none}100%{opacity:0;transform:scale(.4)}}
+@keyframes t3{0%,17%{opacity:0;transform:scale(.4)}18.5%,98%{opacity:1;transform:none}100%{opacity:0;transform:scale(.4)}}
+@keyframes t4{0%,19.5%{opacity:0;transform:scale(.4)}21%,98%{opacity:1;transform:none}100%{opacity:0;transform:scale(.4)}}
+@keyframes ok4{0%,45%{opacity:0;transform:scale(.4)}46.5%,98%{opacity:1;transform:none}100%{opacity:0;transform:scale(.4)}}
+@keyframes pp6{0%,52%{left:0}57%,59%{left:100%}63%,65%{left:0}69%,71%{left:100%}75%,77%{left:0}81%,100%{left:100%}}
+@keyframes pp6r{0%{background-color:#141414;border-color:#141414}58.6%{background-color:#141414;border-color:#141414}59%{background-color:#fff;border-color:#d7261e}64%{background-color:#fff;border-color:#d7261e}64.4%{background-color:#141414;border-color:#141414}70.6%{background-color:#141414;border-color:#141414}71%{background-color:#fff;border-color:#d7261e}76%{background-color:#fff;border-color:#d7261e}76.4%{background-color:#141414;border-color:#141414}100%{background-color:#141414;border-color:#141414}}
+@keyframes x1{0%,57%{opacity:0;transform:scale(.4)}58.5%,98%{opacity:1;transform:none}100%{opacity:0;transform:scale(.4)}}
+@keyframes x2{0%,69%{opacity:0;transform:scale(.4)}70.5%,98%{opacity:1;transform:none}100%{opacity:0;transform:scale(.4)}}
+@keyframes x3{0%,81%{opacity:0;transform:scale(.4)}82.5%,98%{opacity:1;transform:none}100%{opacity:0;transform:scale(.4)}}
+@keyframes ok6{0%,88%{opacity:0;transform:scale(.4)}89.5%,98%{opacity:1;transform:none}100%{opacity:0;transform:scale(.4)}}
+ .two .t i,.bars .t i{transform-origin:left;animation:grow6 9s ease-out infinite;animation-delay:calc(var(--i)*.2s)}
+ @keyframes grow6{0%,4%{transform:scaleX(0)}20%,100%{transform:scaleX(1)}}
+ .s2 .ch.d:nth-of-type(4){animation:t4 20s linear infinite}
+ .mx li{animation:mxr 7.5s linear infinite;animation-delay:calc(var(--i)*2.5s)}
+ @keyframes mxr{0%,30%{border-color:#d7261e;background-color:#fbe9e7}36%,100%{border-color:#e4e4df;background-color:#fff}}
+ .lk li{animation:chip 7s linear infinite both;animation-delay:calc(var(--i)*.6s)}
+}
+
+.st6 .ch{white-space:normal}
+.s4 .ch small,.s5 .ch small{display:block;margin:.15rem 0 0}
+.s4 .pc{flex-wrap:nowrap}
+.s5 .pc{display:grid;grid-template-columns:auto minmax(2rem,1fr) auto;align-items:center}
+.s5 .pc .ch{white-space:nowrap}
+.s5 .rds{grid-column:1/-1}
+.rds{display:grid;gap:.3rem}
+.rds span{align-items:flex-start;line-height:1.3;color:var(--ink)}
+.rds b{font-weight:600;font-variant-numeric:tabular-nums}
+.rds i{flex:none}
+.pcs .m b small{font-weight:600;color:var(--ink)}
+.also{display:grid;gap:.7rem;margin-top:1.1rem}
+.also li{border:1px solid var(--line);border-radius:10px;background:#fff;padding:.85rem 1rem 1rem;display:grid;gap:.15rem;align-content:start}
+.also .y{font:600 12.5px/1 var(--sans);color:var(--red);margin-bottom:.3rem}
+.also b{font:400 1.25rem/1.2 var(--serif)}
+.also em{font:13px/1.3 var(--sans);font-style:normal;color:var(--grey)}
+.also p{font:14.5px/1.45 var(--sans);margin-top:.35rem}
+.also a{text-decoration:underline;text-underline-offset:3px}
+@media (min-width:700px){.also{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1100px){.also{grid-template-columns:repeat(4,1fr)}}
+
+.also-w{margin-top:2.2rem;padding-top:1.4rem;border-top:1px solid var(--line)}
+.also-h{font:400 1.35rem/1.2 var(--serif)}
+.also-w .also{margin-top:.8rem}
+.also-w .also b{font-size:1.1rem}
+
+.hx{display:grid;gap:.7rem;list-style:none;padding:0}
+.hx li{border:1px solid var(--line);border-radius:8px;padding:1rem 1.05rem;display:flex;flex-direction:column}
+.hx b{font:400 1.22rem/1.2 var(--serif);letter-spacing:-.01em}
+.hx p{font:15px/1.45 var(--sans);color:#3d3d3a;margin-top:.45rem}
+.hx em{font:normal 12.5px/1.3 var(--sans);color:var(--grey);margin-top:auto;padding-top:.7rem}
+@media (min-width:700px){.hx{grid-template-columns:1fr 1fr}}
+@media (min-width:1024px){.hx{grid-template-columns:1fr 1fr 1fr;gap:.9rem}}
+
+/* v11: product thinking, drawn large */
+.pvx{display:grid;gap:1.1rem;margin-top:1.4rem}
+@media (min-width:860px){.pvx{grid-template-columns:1fr 1fr;gap:1.4rem}}
+.pvc{margin:0;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+.pvc figcaption{padding:1.1rem 1.25rem 1.3rem}
+.pvc h3{font:400 1.5rem/1.15 var(--serif);margin:0 0 .35rem}
+.pvc figcaption>p{margin:0;font-size:1.02rem;line-height:1.45}
+.pvc figcaption>p.xp{margin-top:.6rem;padding-left:.75rem;border-left:3px solid var(--red);font:500 .98rem/1.4 var(--sans)}
+.pvc details{margin-top:.55rem}
+.pvc summary{cursor:pointer;color:var(--grey);font:500 .86rem/1.3 var(--sans);min-height:28px}
+.pvc details p{margin:.35rem 0 0;color:#33332f;font-size:.98rem;line-height:1.5}
+.dw{position:relative;height:15rem;background:var(--soft);border-bottom:1px solid var(--line);font:600 15px/1.2 var(--sans);overflow:hidden}
+@media (min-width:1100px){.dw{height:17rem;font-size:16px}}
+.dw .ax{position:absolute;font:500 12.5px/1 var(--sans);color:var(--grey);letter-spacing:.02em}
+/* 1: problem, then what the company gains, technology last */
+.d1{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:.3rem;padding:1rem 12%}
+.d1 .st{display:flex;align-items:center;gap:.8rem;border-radius:10px;padding:.55rem .9rem;border:2px solid var(--ink);background:#fff}
+.d1 .st b{font:400 1.9rem/1 var(--serif)}
+.d1 .a{background:var(--ink);color:#fff;padding:.85rem .9rem;font-size:1.15em}
+.d1 .a b{color:#ff8a80}
+.d1 .c{border-style:dashed;border-color:#9a9a95;color:var(--grey);font-weight:500;margin:0 10%}
+.d1 .c b{font-size:1.4rem}
+.d1 .b{margin:0 5%}
+.d1 .ar{align-self:center;width:2px;height:.7rem;background:#9a9a95;position:relative}
+.d1 .ar::after{content:"";position:absolute;left:-4px;bottom:-1px;border:5px solid transparent;border-top-color:#9a9a95;border-bottom:0}
+@media (min-width:1100px){.d1{flex-direction:row;align-items:center;padding:1rem 5%;gap:.5rem}
+ .d1 .st{flex-direction:column;align-items:flex-start;gap:.4rem;margin:0;flex:1 1 0;min-height:6.2rem;justify-content:flex-end}
+ .d1 .a{flex:1.35 1 0;min-height:9.5rem}.d1 .b{min-height:7.6rem}
+ .d1 .ar{width:1rem;height:2px;flex:none}.d1 .ar::after{left:auto;right:-1px;bottom:-4px;border:5px solid transparent;border-left-color:#9a9a95;border-right:0}}
+/* 2: three phases, each asks for a different thing */
+.d2 .ax{left:8%;top:1.1rem}
+.d2 .tr{position:absolute;left:16%;right:16%;top:3.4rem;height:2px;background:#c9c9c4}
+.d2 .tr::before,.d2 .tr::after{content:"";position:absolute;top:-5px;width:12px;height:12px;border-radius:50%;background:var(--ink);left:-6px}
+.d2 .tr::after{left:auto;right:-6px}
+.d2 .tr i{position:absolute;left:50%;top:-11px;width:24px;height:24px;margin-left:-12px;border-radius:50%;border:3px solid var(--red);background:var(--ink);box-shadow:inset 0 0 0 4px var(--soft)}
+.d2 .ph{position:absolute;left:0;right:0;top:5.4rem;display:flex;justify-content:space-between;padding:0 16%}
+.d2 .ph span{width:0;display:flex;flex-direction:column;align-items:center;gap:.6rem;color:#b9b9b3}
+.d2 .ph u{display:block;width:3.6rem;height:3.6rem;border:2.5px solid currentColor;text-decoration:none;flex:none}
+.d2 .s1 u{border-radius:50%}
+.d2 .s2 u{border:0;background:currentColor;clip-path:polygon(50% 4%,100% 100%,0 100%)}
+.d2 .s3 u{border-radius:8px}
+.d2 .ph em{font-style:normal;white-space:nowrap;background:var(--red);color:#fff;border-radius:999px;padding:.32rem .7rem;font-size:.86em;opacity:0}
+.d2 .s2{color:var(--red)!important}.d2 .s2 em{opacity:1}
+/* 3: fast, with the risk seen before reaching it */
+.d3 .rd{position:absolute;left:8%;right:8%;top:60%;height:2px;background:#c9c9c4}
+.d3 .rd b{position:absolute;top:-26px;width:30px;height:26px;margin-left:-15px;background:var(--red);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.d3 .rd em{position:absolute;left:67%;top:-7rem;transform:translateX(-50%);white-space:nowrap;font-style:normal;color:var(--red);border:1.5px solid var(--red);background:#fff;border-radius:999px;padding:.3rem .7rem;font-size:.86em}
+.d3 .rd em::before,.d3 .rd em::after{content:"";position:absolute;top:100%;width:1.5px;height:3.4rem;background:var(--red);opacity:.35}
+.d3 .rd em::before{left:18%}.d3 .rd em::after{right:18%}
+.d3 .t1{left:52%}.d3 .t2{left:82%}
+.d3 .rd i{position:absolute;left:14%;top:-11px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:var(--ink)}
+.d3 .rd i u{position:absolute;left:100%;top:50%;width:9rem;height:3.4rem;margin-top:-1.7rem;background:linear-gradient(90deg,rgba(215,38,30,.28),rgba(215,38,30,0));clip-path:polygon(0 50%,100% 0,100% 100%);text-decoration:none}
+.d3 .rd i s{position:absolute;right:130%;top:3px;width:2.2rem;height:16px;text-decoration:none;background:repeating-linear-gradient(180deg,#9a9a95 0 2px,transparent 2px 7px)}
+.d3 .ax{left:8%;bottom:1.1rem}
+/* 4: most of it exists already; build the missing piece */
+.d4{display:flex;flex-direction:column;justify-content:center;gap:.9rem;padding:1rem 12%}
+.d4 .gr{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.d4 .gr i,.d4 .gr b{height:3.6rem;border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 .3rem}
+.d4 .gr i{background:repeating-linear-gradient(135deg,#dddcd6 0 6px,#e9e8e3 6px 12px);border:1.5px solid #c9c9c4}
+.d4 .gr b{border:2.5px solid var(--red);color:var(--red);background:#fff;font-size:.86em}
+.d4 .lg{display:flex;gap:1.1rem;justify-content:center;font:500 12.5px/1 var(--sans);color:var(--grey)}
+.d4 .lg span{display:flex;align-items:center;gap:.35rem}
+.d4 .lg i,.d4 .lg b{width:12px;height:12px;border-radius:3px;background:#d3d2cc;border:1px solid #c9c9c4}
+.d4 .lg b{background:#fff;border:2px solid var(--red)}
+@media (prefers-reduced-motion:no-preference){
+ .d1 .b,.d1 .ar:nth-of-type(1){animation:pva 8s linear infinite}
+ .d1 .c,.d1 .ar:nth-of-type(2){animation:pvb 8s linear infinite}
+ .d1 .a{animation:pvz 8s ease-in-out infinite}
+ @keyframes pva{0%,16%{opacity:0;transform:translateY(-6px)}24%,100%{opacity:1;transform:none}}
+ @keyframes pvb{0%,46%{opacity:0;transform:translateY(-6px)}54%,100%{opacity:1;transform:none}}
+ @keyframes pvz{0%,2%{box-shadow:0 0 0 0 rgba(215,38,30,.55)}12%,100%{box-shadow:0 0 0 14px rgba(215,38,30,0)}}
+ .d2 .tr i{animation:pvm 9s ease-in-out infinite}
+ @keyframes pvm{0%,26%{left:0}33%,59%{left:50%}66%,92%{left:100%}100%{left:0}}
+ .d2 .s1{animation:pvs1 9s linear infinite}.d2 .s2{animation:pvs2 9s linear infinite}.d2 .s3{animation:pvs3 9s linear infinite}
+ .d2 .s1 em{animation:pve1 9s linear infinite}.d2 .s2 em{animation:pve2 9s linear infinite}.d2 .s3 em{animation:pve3 9s linear infinite}
+ @keyframes pvs1{0%,26%{color:var(--red)}31%,97%{color:#b9b9b3}100%{color:var(--red)}}
+ @keyframes pvs2{0%,31%{color:#b9b9b3}35%,59%{color:var(--red)}64%,100%{color:#b9b9b3}}
+ @keyframes pvs3{0%,64%{color:#b9b9b3}68%,92%{color:var(--red)}97%,100%{color:#b9b9b3}}
+ @keyframes pve1{0%,26%{opacity:1}31%,97%{opacity:0}100%{opacity:1}}
+ @keyframes pve2{0%,31%{opacity:0}35%,59%{opacity:1}64%,100%{opacity:0}}
+ @keyframes pve3{0%,64%{opacity:0}68%,92%{opacity:1}97%,100%{opacity:0}}
+ .d3 .rd i{animation:pvr 5.5s linear infinite}
+ @keyframes pvr{0%{left:0;top:-11px}36%{left:40%;top:-11px}46%{left:52%;top:-52px}56%{left:64%;top:-11px}64%{left:71%;top:-11px}74%{left:82%;top:-52px}84%{left:93%;top:-11px}94%,100%{left:100%;top:-11px}}
+ .d3 .rd em{animation:pvq 5.5s linear infinite}
+ @keyframes pvq{0%,9%{opacity:0}14%,100%{opacity:1}}
+ .d3 .t1{animation:pvt1 5.5s linear infinite}.d3 .t2{animation:pvt2 5.5s linear infinite}
+ @keyframes pvt1{0%,9%{background:#c9c9c4;transform:none}14%{background:var(--red);transform:scale(1.25)}20%,100%{background:var(--red);transform:none}}
+ @keyframes pvt2{0%,36%{background:#c9c9c4;transform:none}41%{background:var(--red);transform:scale(1.25)}47%,100%{background:var(--red);transform:none}}
+ .d4 .gr i:nth-child(1){animation:pvg 7s linear infinite}.d4 .gr i:nth-child(2){animation:pvg 7s linear infinite .25s}.d4 .gr i:nth-child(3){animation:pvg 7s linear infinite .5s}.d4 .gr i:nth-child(4){animation:pvg 7s linear infinite .75s}.d4 .gr i:nth-child(5){animation:pvg 7s linear infinite 1s}
+ @keyframes pvg{0%{opacity:0;transform:translateY(-14px)}5%,100%{opacity:1;transform:none}}
+ .d4 .gr b{animation:pvn 7s linear infinite}
+ @keyframes pvn{0%,34%{opacity:0;transform:scale(.7)}44%,100%{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+<div class="bar"><div class="bar-in">
+<nav aria-label="Secciones de la página"><a href="#metodo">Método</a><a href="#enso">Enso</a><a href="#trayectoria">Trayectoria</a><a href="#proyectos">Proyectos</a><a href="#contacto">Contacto</a></nav>
+<a class="lang" href="en.html" lang="en" hreflang="en" aria-label="English">EN</a>
+</div></div>
+<main class="page">
+
+<header class="hero">
+<div class="intro">
+<h1>Cristian Pinto</h1>
+<p class="role">CTO y cofundador de Enso</p>
+<p class="lead">Dirijo un equipo un poco raro: agentes de IA que construyen software.</p>
+<p class="sub"><b>Ellos escriben el código y se llevan la contraria. Yo decido qué se hace y pruebo lo que sale.</b> Así va un cambio de código, en seis pasos:</p>
+</div>
+
+<figure class="seq sys anim" id="caso" data-first>
+<figcaption class="seq-top"><span class="seq-h">Ejemplo real: un cambio en mi juego</span><span class="seq-s">29 dic 2026</span></figcaption>
+<ol class="st6">
+<li class="s1"><b class="n">1</b><div class="bx"><div class="tx"><strong>Pido el cambio</strong><span>por voz o por escrito; esta vez, escrito</span></div><div class="pc"><span class="ch me">Yo</span><span class="wave" aria-hidden="true"><i style="--h:0.3"></i><i style="--h:0.8"></i><i style="--h:1"></i><i style="--h:0.5"></i><i style="--h:0.9"></i><i style="--h:0.4"></i><i style="--h:0.7"></i></span><span class="or">o</span><span class="kb" aria-hidden="true">Aa</span><span class="ch d">probar varias versiones del juego en mi iPhone antes de publicar</span></div></div></li>
+<li class="s2"><b class="n">2</b><div class="bx"><div class="tx"><strong>Un agente lo divide en encargos</strong><span>7 esta vez, 2 de ellos correcciones</span></div><div class="pc"><span class="ch">Agente coordinador</span><span class="ar" aria-hidden="true">→</span><span class="ch d">construir</span><span class="ch d">corregir ×2</span><span class="ch d">revisar ×3</span><span class="ch d">instalar</span></div></div></li>
+<li class="s3"><b class="n">3</b><div class="bx"><div class="tx"><strong>Varios agentes trabajan a la vez, en dos ordenadores</strong><span>15 encargos mientras tanto, contando otros proyectos</span></div><div class="pc"><div class="pcs"><div class="m"><b>Ordenador principal: <small>14</small></b><div class="ds" aria-hidden="true"><i class="t" style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i></div></div><div class="m"><b>Segundo: <small>1</small></b><div class="ds" aria-hidden="true"><i style="--i:5"></i></div></div></div></div></div></li>
+<li class="s4"><b class="n">4</b><div class="bx"><div class="tx"><strong>Una IA escribe el código</strong><span>y no se libra de las pruebas automáticas</span></div><div class="pc"><span class="ch">Claude Opus 5.6<small>Anthropic</small></span><span class="ar" aria-hidden="true">→</span><span class="ok4">157 pruebas ✓</span></div></div></li>
+<li class="s5"><b class="n">5</b><div class="bx"><div class="tx"><strong>Otra IA, de otra empresa, lo revisa</strong><span>sin compadreo: máximo 3 rondas y después decido yo</span></div><div class="pc"><span class="ch">Opus 5.6</span><span class="ln6" aria-hidden="true"><i></i></span><span class="ch">GPT-6.3 Astra<small>OpenAI</small></span><div class="rds"><span><i>✕</i><b>10:55</b> Rechazado: la versión de prueba podía reemplazar la publicada</span><span><i>✕</i><b>11:17</b> Rechazado: una app sin actualizar podía perder la pista de qué versión estaba publicada</span><span><i class="k">✓</i><b>11:19</b> Aprobado</span></div></div></div></li>
+<li class="s6"><b class="n">6</b><div class="bx"><div class="tx"><strong>Yo lo pruebo y decido si se publica</strong><span>publicar exige mi huella</span></div><div class="pc"><span class="ch me">Yo</span><svg class="fp" viewBox="0 0 24 24" fill="none" stroke="#d7261e" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M7 11a5 5 0 0 1 10 0v3M9.5 11.5a2.5 2.5 0 0 1 5 0v4.5M12 12v5M7 14v2.5M17 17v1"/></svg><span class="ok6">11:23, instalado en mi iPhone</span></div></div></li>
+</ol>
+<div class="prog" aria-hidden="true"><i></i></div>
+<dl class="tot t4"><div><dt class="num">36:52</dt><dd>minutos, de la propuesta a la integración</dd></div><div><dt class="num">3</dt><dd>revisiones: 2 rechazos y 1 aprobación</dd></div><div><dt class="num">2</dt><dd>fallos detectados antes de llegar a mí</dd></div><div><dt class="num">157</dt><dd>pruebas automáticas</dd></div></dl>
+</figure>
+</header>
+
+<section id="producto">
+<h2>Cómo pienso un producto</h2>
+<p class="h2s">Lo que miro antes de construir nada.</p>
+<div class="pvx">
+
+<figure class="pvc anim">
+<div class="dw d1" aria-hidden="true">
+<div class="st a"><b>1</b><span>Problema</span></div>
+<i class="ar"></i>
+<div class="st b"><b>2</b><span>Qué gana la empresa</span></div>
+<i class="ar"></i>
+<div class="st c"><b>3</b><span>Tecnología</span></div>
+</div>
+<figcaption><h3>Primero, el problema</h3><p>Antes de tocar nada pregunto qué problema hay y qué gana la empresa.</p><details><summary>Leer más</summary><p>Y cuando explico tecnología, empiezo por lo que cambia para el negocio.</p></details></figcaption>
+</figure>
+
+<figure class="pvc anim">
+<div class="dw d2" aria-hidden="true">
+<small class="ax">las fases del proyecto →</small>
+<div class="tr"><i></i></div>
+<div class="ph"><span class="s1"><u></u><em>ahora toca esto</em></span><span class="s2"><u></u><em>ahora toca esto</em></span><span class="s3"><u></u><em>ahora toca esto</em></span></div>
+</div>
+<figcaption><h3>Cada fase pide una cosa</h3><p>Siempre intento tener claro en qué fase está el proyecto.</p><p class="xp">Muchas veces lo que hace falta no es lo que parece, y eso se aprende con los años.</p></figcaption>
+</figure>
+
+<figure class="pvc anim">
+<div class="dw d3" aria-hidden="true">
+<div class="rd"><b class="t1"></b><b class="t2"></b><em>riesgo visto antes</em><i><u></u><s></s></i></div>
+<small class="ax">rápido →</small>
+</div>
+<figcaption><h3>Rápido, pero viendo el riesgo</h3><p>Me gusta ir rápido, muy rápido.</p><p class="xp">Con los años veo antes los riesgos, así que sé cuándo puedo pisar el acelerador.</p></figcaption>
+</figure>
+
+<figure class="pvc anim">
+<div class="dw d4" aria-hidden="true">
+<div class="gr"><i></i><i></i><i></i><i></i><i></i><b>lo que falta</b></div>
+<div class="lg"><span><i></i>ya existe</span><span><b></b>lo que construyo</span></div>
+</div>
+<figcaption><h3>Lo que ya existe se aprovecha</h3><p>Si algo ya está hecho, lo uso, y construyo solo lo que falta.</p></figcaption>
+</figure>
+
+</div>
+</section>
+
+<section id="metodo">
+<h2>Cómo trabajo con agentes de IA</h2>
+<div class="figs f6">
+<figure class="fig anim">
+<div class="pic"><div class="two">
+<div class="cap">Encargos hechos por agentes del 1 al 28 de diciembre de 2026</div>
+<div><span>Segundo ordenador: <b>1.551</b></span><div class="t r" style="--v:97;--i:0"><i></i></div></div>
+<div><span>Ordenador principal: <b>1.599</b></span><div class="t" style="--v:100;--i:1"><i></i></div></div>
+</div></div>
+<h3>Pongo a trabajar todos los cacharros que tengo</h3><p>Los encargos de los agentes se los reparten dos ordenadores. El principal reparte el trabajo y se queda con lo que solo puede hacer él, como lo del iPhone. El segundo, sin hacer ruido, hace casi la mitad de los 3.150 encargos del mes.</p>
+</figure>
+<figure class="fig anim">
+<div class="pic"><ul class="mx">
+<li style="--i:0"><span>Lo rutinario</span><span class="ar" aria-hidden="true">→</span><b>Claude Sonnet 5.6<small>económico</small></b></li>
+<li style="--i:1"><span>Producto, decisiones y seguridad</span><span class="ar" aria-hidden="true">→</span><b>Claude Opus 5.6<small>caro</small></b></li>
+<li style="--i:2"><span>Primera y última revisión</span><span class="ar" aria-hidden="true">→</span><b>GPT-6.3 Astra<small>OpenAI</small></b></li>
+</ul></div>
+<h3>Reservo la IA cara para lo importante</h3><p>La primera revisión y la última las hace un modelo de otra empresa, o sea, alguien que no le tiene ningún cariño a ese código. Así pilla lo que se le pasó a quien lo escribió, que en el ejemplo de arriba fue Opus.</p>
+</figure>
+<figure class="fig anim">
+<div class="pic"><div class="lk">
+<svg viewBox="0 0 24 24" fill="none" stroke="#d7261e" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="M7 11a5 5 0 0 1 10 0v3M9.5 11.5a2.5 2.5 0 0 1 5 0v4.5M12 12v5M7 14v2.5M17 17v1"/></svg>
+<ul><li style="--i:1">Publicar: con mi huella</li><li style="--i:2">Borrar datos: con mi huella</li><li style="--i:3">Aprobar para el producto: solo yo</li></ul>
+</div></div>
+<h3>Tres rondas como máximo. Lo que no se deshace lo decido yo</h3><p>Si a la tercera ronda el cambio sigue sin aprobarse, los agentes paran y me toca decidir a mí. Para publicar o borrar datos hace falta mi huella, y solo yo paso cambios a la versión principal.</p>
+</figure>
+
+<figure class="fig anim">
+<div class="pic">
+<svg class="ring" viewBox="-44 0 388 176" role="img" aria-label="Ciclo de cuatro pasos: corrijo, queda escrita como regla, la leen todos los agentes y la siguiente ronda empieza con ella.">
+<circle cx="150" cy="86" r="46" fill="none" stroke="#c9c9c4" stroke-width="1.5"/>
+<path d="M183 54l5 7-9 1z M117 118l-5-7 9-1z" fill="#141414"/>
+<circle cx="150" cy="40" r="7" fill="#d7261e"/><circle cx="196" cy="86" r="6" fill="#141414"/><circle cx="150" cy="132" r="6" fill="#141414"/><circle cx="104" cy="86" r="6" fill="#fff" stroke="#141414" stroke-width="1.5"/>
+<g class="orb"><circle cx="150" cy="40" r="11" fill="none" stroke="#d7261e" stroke-width="2"/></g>
+<text class="me s1" x="150" y="22" text-anchor="middle">Corrijo</text>
+<g class="s2"><text x="212" y="82">Se escribe</text><text x="212" y="97">la regla</text></g>
+<text class="s3" x="150" y="162" text-anchor="middle">La leen los agentes</text>
+<g class="s4"><text x="88" y="82" text-anchor="end">La próxima</text><text x="88" y="97" text-anchor="end">ya la saben</text></g>
+</svg>
+</div>
+<h3>Cada corrección acaba siendo una regla</h3>
+<p>Si tengo que corregir lo mismo dos veces, ya voy tarde con la regla. Me cansé de corregir textos que sonaban a IA, así que ahora todos pasan una comprobación automática. Este también, por si te lo estabas preguntando.</p>
+</figure>
+<figure class="fig anim">
+<div class="pic">
+<div class="vs">
+<div class="q">La misma pregunta <b>× 3</b></div>
+<div class="rw"><div class="src">La IA<small>cada vez</small></div><span class="ar" aria-hidden="true">→</span><div class="ans"><i style="--i:1">4</i><i style="--i:2">cuatro</i><i style="--i:3">≈ 4</i></div></div>
+<div class="rw p"><div class="src">Un programa<small>que la IA escribe 1 vez</small></div><span class="ar" aria-hidden="true">→</span><div class="ans"><i style="--i:4">4</i><i style="--i:5">4</i><i style="--i:6">4</i></div></div>
+</div>
+</div>
+<h3>El negocio necesita la misma respuesta siempre</h3>
+<p>Si le haces tres veces la misma pregunta a una IA, puede darte tres respuestas distintas, y eso en un negocio da un poco de miedo. Por eso la IA escribe un programa y quien contesta es el programa. A la IA solo la dejo contestar cuando hay que entender a una persona.</p>
+</figure>
+<figure class="fig anim">
+<div class="pic">
+<div class="bars">
+<div class="bh">De cada 100 partidas, las que gana quien empieza con ventaja</div>
+<div class="r"><span>Un soldado más: <b>54</b></span><div class="t m" style="--v:54;--i:0"><i></i></div></div>
+<div class="r"><span>Una armadura: <b>59</b></span><div class="t m" style="--v:59;--i:1"><i></i></div></div>
+<div class="r"><span>100 de oro: <b>68</b></span><div class="t" style="--v:68;--i:2"><i></i></div></div>
+<div class="r"><span>Un nivel más: <b>85</b></span><div class="t" style="--v:85;--i:3"><i></i></div></div>
+<div class="fair">Sin ventaja serían 50</div>
+</div>
+</div>
+<h3>¿Vender ventajas en el juego? Sería injusto, y además aburrido</h3>
+<p>Para mí, si pagar te hace ganar, juegas una partida y lo dejas. En Warcraft III, que es de donde me viene todo esto, la ventaja no se podía comprar. Y medí cuánto pesaría en mi juego: simulé 2.000 partidas por cada ventaja, dándosela a un solo bando, y con un nivel más ese bando gana 85 de cada 100. Por eso en Shape Armies lo que se compra solo cambia el aspecto. <a href="https://incodebiz.com/#como">Verlo en incodebiz</a></p>
+</figure>
+</div>
+</section>
+
+<section id="enso">
+<h2>Enso: una tienda hecha para cada comprador</h2>
+<p class="h2s">En Enso hacemos que la tienda online se adapte a cada comprador. Tú dices con tus palabras qué necesitas y AI Mode te genera una página para eso, solo con lo que la tienda vende. Soy CTO y cofundador desde 2023. La tecnología la diseñé yo y la primera versión también la escribí yo. Hoy decido qué se construye. ¿Te lo enseño?</p>
+<div class="enso-g">
+<div>
+<figure class="shop anim">
+<div><div class="lab">La tienda</div><div class="st" aria-hidden="true"><div class="nav"></div><div class="g"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+<div class="to" aria-hidden="true">→</div>
+<div><div class="lab r">En AI Mode</div><div class="am2">
+<div class="am"><span class="who" style="--i:0">Un comprador</span><q style="--i:1">“Un sofá para un salón pequeño. Tenemos perro.”</q><div class="b" style="--i:3">Un titular para esa petición</div><div class="two" style="--i:4"><div class="b">Categorías</div><div class="b">Productos del catálogo</div></div><div class="b" style="--i:5">Respuestas a sus dudas</div></div>
+<div class="am b2" aria-hidden="true"><span class="who" style="--i:0">Otro comprador</span><q style="--i:1">Pide otra cosa</q><div class="b" style="--i:3">Productos del catálogo</div><div class="b" style="--i:4">Respuestas a sus dudas</div><div class="two" style="--i:5"><div class="b">Otro titular</div><div class="b">Categorías</div></div></div>
+</div></div>
+<figcaption>Esto es un esquema. AI Mode genera la página a partir de lo que pide cada comprador y solo con lo que la tienda vende.</figcaption>
+</figure>
+</div>
+<div>
+<p class="big"><b class="num">140–200&nbsp;%</b><span><strong>más conversión</strong> entre los compradores que abren AI Mode, según los tests A/B de Enso con sus clientes. <a href="https://tryenso.com/llms.txt" rel="noopener">Lo publica Enso en tryenso.com/llms.txt</a></span></p>
+<ul class="chips">
+<li><span class="y">2026</span>“Mejor Startup Artificial Intelligence Native para eCommerce”<small><a href="https://marketing4ecommerce.net/ai-commerce-awards-premia-a-las-mejores-iniciativas-del-ano-en-espana/" rel="noopener">AI Commerce Awards España 2026, de Club Ecommerce</a></small></li>
+<li><span class="y">2024</span>En “Las 25 startups españolas en fase seed a tener en cuenta durante 2024”<small><a href="https://elreferente.es/actualidad/startups-espanolas-tener-cuenta-2024/" rel="noopener">El Referente</a></small></li>
+</ul>
+<details class="more"><summary>Cómo funciona AI Mode, según tryenso.com</summary><p>Los compradores abren AI Mode dentro de la tienda, desde la portada, el buscador y las páginas de producto. Dicen con sus palabras qué necesitan y AI Mode genera la página entera a partir de eso: la estructura, los titulares, las categorías y las páginas de producto, con las dudas del comprador ya resueltas. Todo sale del catálogo de la tienda. AI Mode solo enseña lo que la tienda vende. Sigue el diseño y el tono de la marca, y el comprador paga en el checkout de la propia tienda. Es un modo que se abre y se cierra, sin rehacer la web.</p></details>
+</div>
+</div>
+</section>
+
+<section id="trayectoria">
+<h2>Trayectoria</h2>
+<p class="h2s">Elige una empresa para ver qué resolví allí.</p>
+<div class="anim">
+<ul class="nums">
+<li><b class="num cnt" id="y1" data-n="12">12</b><span>años desarrollando tecnología</span></li>
+<li><b class="num cnt" id="y2" data-n="8">8</b><span>años dirigiendo equipos técnicos</span></li>
+<li><b class="num cnt" data-n="4">4</b><span>empresas en las que he sido CTO</span></li>
+<li><b class="num cnt" data-n="30" data-p="+">+30</b><span>personas en mi equipo más grande</span></li>
+</ul>
+<div class="axis-w"><div class="axis num" aria-hidden="true"><span style="--p:0">2012</span><span style="--p:40">2018</span><span style="--p:73.3">2023</span><span style="--p:100">hoy</span></div></div>
+<div class="job flat"><span class="hd"><span class="nm">Enso</span><span class="yr">CTO y cofundador, 2023–hoy</span></span><span class="tk cto" style="--a:78.9;--w:21.1;--i:0"><i></i></span><span></span></div>
+<details class="job"><summary><span class="hd"><span class="nm">Gopick</span><span class="yr">CTO a tiempo parcial, 2022–2024</span></span><span class="tk cto" style="--a:67.8;--w:13.3;--i:1"><i></i></span><span class="pl" aria-hidden="true"></span></summary><div class="dt"><p class="hk">Un estadio entero pide a la vez, en el descanso.</p><p><b>Negocio.</b> Fui CTO a tiempo parcial y asesor técnico. Gopick era una app para pedir comida y bebida desde el móvil en estadios y festivales. Reorganicé el equipo de producto y tecnología según los objetivos del negocio, y el coste de la plataforma por pedido bajó mucho.</p><p><b>Tecnología.</b> Rediseñé el backend para que aguantara esos picos sin tener servidores parados el resto del tiempo. Hubo muchas menos caídas y errores.</p></div></details>
+<details class="job"><summary><span class="hd"><span class="nm">Clikalia</span><span class="yr">CTO, 2021–2022</span></span><span class="tk cto" style="--a:62.8;--w:4.4;--i:2"><i></i></span><span class="pl" aria-hidden="true"></span></summary><div class="dt"><p class="hk">Gestionar cada vez más casas sin que el equipo creciera al mismo ritmo.</p><p><b>Negocio.</b> Clikalia compra viviendas a particulares y las revende. Dediqué mucho tiempo a que el equipo técnico trabajara codo con codo con el de negocio.</p><p><b>Tecnología.</b> Dirigí a más de 30 personas entre España y México. Las operaciones crecían muy rápido, así que priorizamos lo más urgente y conectamos los sistemas de compra y de venta.</p></div></details>
+<details class="job"><summary><span class="hd"><span class="nm">ThePowerMBA</span><span class="yr">CTO, 2018–2021</span></span><span class="tk cto" style="--a:42.2;--w:20;--i:3"><i></i></span><span class="pl" aria-hidden="true"></span></summary><div class="dt"><p class="hk">Allí aprendí a elegir qué merecía la pena construir.</p><p><b>Negocio.</b> ThePowerMBA es una escuela de negocios online. Mantuve pequeño el equipo de tecnología y usamos servicios que ya existían en vez de desarrollarlo todo. El coste de tecnología por alumno se redujo mucho.</p><p><b>Tecnología.</b> Me hice cargo de la plataforma de cursos que ya existía y la preparé para los picos de cada mes, cuando entraban alumnos nuevos. También creamos un sistema para cobrar a alumnos de todo el mundo, en un solo pago o a plazos.</p></div></details>
+<details class="job grp"><summary><span class="hd"><span class="nm">Antes de dirigir equipos</span><span class="yr">2012–2018</span></span><span class="tk multi"><i class="" style="--a:33.9;--w:8.3;--i:4"></i><i class="" style="--a:25;--w:13.3;--i:4"></i><i class="" style="--a:17.8;--w:7.8;--i:4"></i><i class="stu" style="--a:4.4;--w:25.6;--i:4"></i></span><span class="pl" aria-hidden="true"></span></summary><div class="in"><p class="dt"><span class="hk">Ingeniero en Sage, desarrollador, profesor de programación y mis estudios.</span></p><details class="job"><summary><span class="hd"><span class="nm">Sage</span><span class="yr">Ingeniero, 2017–2018</span></span><span class="tk " style="--a:33.9;--w:8.3;--i:4"><i></i></span><span class="pl" aria-hidden="true"></span></summary><div class="dt"><p class="hk">Bots, justo cuando empezaba el auge de los chatbots.</p><p>Sage hace software de contabilidad. Entré en su equipo de I+D y trabajé en Pegg, un bot conectado a sus productos. Hice muchas pruebas de concepto.</p></div></details>
+<details class="job"><summary><span class="hd"><span class="nm">Amicum Labs, Barcelogic, Mobisfera</span><span class="yr">Desarrollador, 2015–2017</span></span><span class="tk " style="--a:25;--w:13.3;--i:5"><i></i></span><span class="pl" aria-hidden="true"></span></summary><div class="dt"><p class="hk">El calendario de una liga tiene demasiadas combinaciones para probarlas una a una.</p><p>En Barcelogic escribí algoritmos para problemas así. En Mobisfera hacía apps Android y trataba directamente con los clientes. En Amicum Labs hice software para el hardware de la propia empresa.</p></div></details>
+<details class="job"><summary><span class="hd"><span class="nm">Barcelona Mobile Apps, 360apps.tv, Easy Way Formació</span><span class="yr">Formación, 2014–2015</span></span><span class="tk " style="--a:17.8;--w:7.8;--i:6"><i></i></span><span class="pl" aria-hidden="true"></span></summary><div class="dt"><p class="hk">Enseñaba a programar a jóvenes de 12 a 18 años.</p><p>Empezaba por qué es un if o un bucle y llegaba hasta cómo funcionan los juegos y las apps que usan cada día. También organizaba cursos de pago y escribía artículos para 360apps.tv.</p></div></details>
+<details class="job"><summary><span class="hd"><span class="nm">UPC y Universitat de Barcelona</span><span class="yr">Estudios, 2012–2016</span></span><span class="tk stu" style="--a:4.4;--w:25.6;--i:7"><i></i></span><span class="pl" aria-hidden="true"></span></summary><div class="dt"><p class="hk">Ingeniería Informática en la UPC, y Administración y Dirección de Empresas en la UB, que continué en la UOC.</p></div></details></div></details>
+</div>
+<div class="key" aria-hidden="true"><span class="c"><i></i>CTO</span><span><i></i>Otros puestos</span><span class="s"><i></i>Estudios</span></div>
+</section>
+
+<section id="hechos">
+<h2>Cosas concretas que he hecho</h2>
+<p class="h2s">Qué hice y para quién. Los adjetivos los pones tú.</p>
+<ul class="hx">
+<li><b>Suscripciones y mensajes conectados a una tienda Shopify</b><p>Conecté la tienda con Ordergroove (suscripciones) y Braze (mensajes a clientes) en las webs de Estados Unidos, España y Reino Unido.</p><em>Birchbox · 2022</em></li>
+<li><b>Una API que dice qué entradas quedan para Machu Picchu</b><p>Da la disponibilidad en tiempo real, con datos de la fuente oficial.</p><em>En formato API</em></li>
+<li><b>Cobros a alumnos de todo el mundo</b><p>Montamos un sistema para cobrar en un solo pago o a plazos, estuviera donde estuviera el alumno.</p><em>ThePowerMBA · 2018–2021 · CTO</em></li>
+<li><b>Un backend que aguanta un estadio entero pidiendo en el descanso</b><p>Lo rediseñé para esos picos, sin tener servidores parados el resto del tiempo. Hubo muchas menos caídas y errores.</p><em>Gopick · 2022–2024 · CTO a tiempo parcial</em></li>
+<li><b>Los sistemas de compra y de venta de casas, conectados</b><p>Las operaciones crecían muy rápido, así que priorizamos lo más urgente y conectamos los dos sistemas.</p><em>Clikalia · 2021–2022 · CTO</em></li>
+<li><b>5 cambios míos en código de Microsoft</b><p>Están aceptados en dos proyectos públicos de Azure para medir cómo se usan los bots. Uno arregla una errata, que también cuenta. <a href="https://github.com/search?q=author%3ACristianPQ+org%3AAzure+is%3Amerged&amp;type=pullrequests" rel="noopener">Verlos en GitHub</a></p><em>Código abierto · 2017–2018</em></li>
+<li><b>Dos hackathons ganados</b><p>South Summit 2017, en el reto de Inditex, y Fitur 2018, en el de minube.</p><em>Primer premio en los dos</em></li>
+<li><b>Algoritmos para problemas con demasiadas combinaciones</b><p>Por ejemplo, el calendario de una liga. Hay demasiadas combinaciones para probarlas una a una.</p><em>Barcelogic · 2015–2017 · desarrollador</em></li>
+<li><b>Auditoría técnica de cada empresa de un venture builder</b><p>Revisé el software y el equipo de ingeniería de cada una y definí el plan de tecnología según los objetivos del negocio.</p><em>Jaguar Path Ventures · 2022</em></li>
+</ul>
+</section>
+
+<section id="proyectos">
+<h2>Lo que construyo por mi cuenta</h2>
+<p class="h2s">En incodebiz hago cosas que quiero para mí, con los mismos agentes. Sí, también un juego.</p>
+<div class="shelf">
+<a href="https://incodebiz.com/#shape-armies"><span class="im"><img src="media/sa-late_es.webp" alt="Captura de una partida de Shape Armies en el iPhone" width="780" height="1696" loading="lazy"></span><b>Shape Armies</b><span>Juego de estrategia para iPhone. En desarrollo, por ahora.</span></a>
+<a href="https://incodebiz.com/#skimpage"><span class="im"><img src="media/sk-data.webp" alt="Página de ejemplo dibujada por Skimpage, con cifras grandes y barras" width="780" height="1688" loading="lazy"></span><b>Skimpage</b><span>Documentos que se entienden de un vistazo. En beta cerrada.</span></a>
+<a href="https://incodebiz.com/#solto"><span class="im ic"><img src="media/solto-icon.webp" alt="Icono de la app Solto" width="160" height="160" loading="lazy"></span><b>Solto</b><span>Notas de voz en el iPhone. Por ahora su único usuario soy yo.</span></a>
+</div>
+<a class="out" href="https://incodebiz.com/">Verlos en incodebiz.com</a>
+</section>
+
+<section id="contacto">
+<div class="ct">
+<div>
+<h2>¿Hablamos?</h2>
+<p class="mail"><a href="mailto:hi@cristianpinto.com">hi@cristianpinto.com</a></p>
+<p class="say">Escríbeme y te contesto yo, sin bots de por medio, aunque he programado unos cuantos.</p>
+<p class="links"><a href="https://www.linkedin.com/in/cristianpinto/" rel="noopener">LinkedIn</a><a href="https://github.com/CristianPQ" rel="noopener">GitHub</a><a href="https://tryenso.com" rel="noopener">Enso</a></p>
+<div class="rt anim"><div class="l" aria-hidden="true"><b></b><i></i></div><ol><li>Cusco<small>nací</small></li><li>Barcelona<small>crecí</small></li><li>Madrid<small>vivo</small></li></ol></div>
+</div>
+<div>
+<details class="more"><summary>Para tu IA: un resumen para pegar</summary><p>Pega este texto en tu IA y pregúntale lo que quieras sobre mí. Si no sabe algo, pregúntamelo a mí, que suelo saberlo.</p><div class="paste" id="pt">Soy Cristian Pinto, CTO y cofundador de Enso, el AI Mode para tiendas online. Vivo en Madrid; nací en Cusco (Perú) y crecí en Barcelona. Desarrollo tecnología desde 2014 y dirijo equipos técnicos desde 2018. Trabajo dirigiendo agentes de IA: unos escriben el código, un modelo de otra empresa lo revisa y yo decido qué se hace y pruebo el resultado. Escribí la primera versión de la plataforma de Enso. Antes fui CTO de ThePowerMBA (2018-2021) y de Clikalia (2021-2022), CTO a tiempo parcial de Gopick (2022-2024) e ingeniero de software en Sage. Estudié Ingeniería Informática en la UPC y Administración y Dirección de Empresas en la UB y la UOC. Más datos en https://cristianpinto.com/llms.txt</div><button class="cp" id="cp" type="button" hidden data-ok="Copiado">Copiar</button></details>
+</div>
+</div>
+<footer><p>Esta es mi web personal y el responsable soy yo (hi@cristianpinto.com). No vende nada ni tiene publicidad. Como mucho, me vende a mí.</p><p>No usa cookies ni analítica, no tiene formularios y no carga nada de terceros. Si me escribes, uso tus datos solo para contestarte, y puedes pedirme que los borre.</p><p>La he hecho dirigiendo agentes de IA. Resumen para agentes: <a href="llms.txt">llms.txt</a></p></footer>
+</section>
+</main>
+<script>(function(){var d=document,y=new Date().getFullYear();
+var a=d.getElementById("y1"),b=d.getElementById("y2");
+if(a){a.textContent=y-2014;a.setAttribute("data-n",y-2014)}if(b){b.textContent=y-2018;b.setAttribute("data-n",y-2018)}
+var still=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+var L=[].slice.call(d.querySelectorAll(".bar nav a")),S=L.map(function(l){return d.getElementById(l.getAttribute("href").slice(1))});
+function count(e){var n=+e.getAttribute("data-n"),p=e.getAttribute("data-p")||"",sep=e.getAttribute("data-sep")||"",t0=null;
+function f(v){var s=String(Math.round(v));if(sep)s=s.replace(/\B(?=(\d{3})+(?!\d))/g,sep);return p+s}
+function st(t){if(!t0)t0=t;var k=Math.min((t-t0)/1300,1);e.textContent=f(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st)}
+requestAnimationFrame(st)}
+if("IntersectionObserver" in window){
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){L.forEach(function(l,i){l.classList.toggle("on",S[i]===e.target)})}})},{rootMargin:"-30% 0px -60% 0px"});S.forEach(function(s){if(s)io.observe(s)});
+if(!still){var seen=new WeakMap(),ao=new IntersectionObserver(function(es){es.forEach(function(e){var t=e.target,was=seen.get(t);seen.set(t,e.isIntersecting);
+if(e.isIntersecting&&!was){if(was===false||!t.hasAttribute("data-first")){t.classList.add("rst");void t.offsetWidth;t.classList.remove("rst")}
+[].forEach.call(t.querySelectorAll(".cnt"),count)}})},{threshold:.25});
+[].forEach.call(d.querySelectorAll(".anim"),function(f){ao.observe(f)})}}
+var c=d.getElementById("cp"),t=d.getElementById("pt");
+if(c&&navigator.clipboard){c.hidden=false;c.addEventListener("click",function(){navigator.clipboard.writeText(t.textContent.trim()).then(function(){c.textContent=c.getAttribute("data-ok")})})}
+})();</script>
+</body>
+</html>
