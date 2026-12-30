@@ -525,12 +525,12 @@ details.more ul.pl{padding:.7rem 0 0;display:grid;gap:.4rem;color:#3d3d3a}
  .ln6 i{animation:pp6 20s linear infinite,pp6r 20s linear infinite}
  .rds span:nth-child(1){animation:x1 20s linear infinite}.rds span:nth-child(2){animation:x2 20s linear infinite}.rds span:nth-child(3){animation:x3 20s linear infinite}
  .prog i{animation-duration:20s}
-@keyframes r0{0%,98%{opacity:1}100%{opacity:.3}}
-@keyframes r1{0%,10%{opacity:.3}11.5%,98%{opacity:1}100%{opacity:.3}}
-@keyframes r2{0%,22%{opacity:.3}23.5%,98%{opacity:1}100%{opacity:.3}}
-@keyframes r3{0%,36%{opacity:.3}37.5%,98%{opacity:1}100%{opacity:.3}}
-@keyframes r4{0%,52%{opacity:.3}53.5%,98%{opacity:1}100%{opacity:.3}}
-@keyframes r5{0%,84%{opacity:.3}85.5%,98%{opacity:1}100%{opacity:.3}}
+@keyframes r0{0%,98%{opacity:1}100%{opacity:.96}}
+@keyframes r1{0%,10%{opacity:.96}11.5%,98%{opacity:1}100%{opacity:.96}}
+@keyframes r2{0%,22%{opacity:.96}23.5%,98%{opacity:1}100%{opacity:.96}}
+@keyframes r3{0%,36%{opacity:.96}37.5%,98%{opacity:1}100%{opacity:.96}}
+@keyframes r4{0%,52%{opacity:.96}53.5%,98%{opacity:1}100%{opacity:.96}}
+@keyframes r5{0%,84%{opacity:.96}85.5%,98%{opacity:1}100%{opacity:.96}}
 @keyframes a0{0%{background-color:#fbe9e7;border-color:#d7261e}8.8%{background-color:#fbe9e7;border-color:#d7261e}9.8%{background-color:#fff;border-color:#e4e4df}100%{background-color:#fff;border-color:#e4e4df}}
 @keyframes a1{0%{background-color:#fff;border-color:#e4e4df}9%{background-color:#fff;border-color:#e4e4df}10%{background-color:#fbe9e7;border-color:#d7261e}20.8%{background-color:#fbe9e7;border-color:#d7261e}21.8%{background-color:#fff;border-color:#e4e4df}100%{background-color:#fff;border-color:#e4e4df}}
 @keyframes a2{0%{background-color:#fff;border-color:#e4e4df}21%{background-color:#fff;border-color:#e4e4df}22%{background-color:#fbe9e7;border-color:#d7261e}34.8%{background-color:#fbe9e7;border-color:#d7261e}35.8%{background-color:#fff;border-color:#e4e4df}100%{background-color:#fff;border-color:#e4e4df}}
@@ -688,6 +688,23 @@ details.more ul.pl{padding:.7rem 0 0;display:grid;gap:.4rem;color:#3d3d3a}
  @keyframes pvg{0%{opacity:0;transform:translateY(-14px)}5%,100%{opacity:1;transform:none}}
  .d4 .gr b{animation:pvn 7s linear infinite}
  @keyframes pvn{0%,34%{opacity:0;transform:scale(.7)}44%,100%{opacity:1;transform:none}}
+}
+.bar .lang{display:grid;place-items:center;min-width:44px;min-height:44px;margin-inline:-10px}
+.rds i{font-size:11px}
+.st6 .ch small,.mx b small,.lanes small,.vs .src small,.pcs .m b small{font-size:max(11px,.833333em)}
+.st6{--grey:#595957}
+@media(max-width:440px){
+ .bar-in{padding-inline:12px;gap:12px}
+ .bar nav{gap:6px;justify-content:space-between}
+}
+@media(max-width:355px){
+ .bar nav{flex-wrap:wrap;justify-content:center;gap:0 16px}
+ .bar nav a{padding:9px 0}
+ html{scroll-padding-top:5rem}
+ .seq,.intro,.figs.f6 .fig{min-width:0}
+ .s4 .pc{flex-wrap:wrap}
+ .seq-s,.fig p a,.mx b{white-space:normal}
+ .intro,.figs.f6{overflow-wrap:anywhere}
 }
 </style>
 </head>
